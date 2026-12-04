@@ -13,7 +13,8 @@
    COLOUR beige ground #f4ede3, garnet #7b1e2b band and accent, warm ink #2b1d1a, ivory panels; night #1a1412
    TYPE   Red Hat Display for titles and figures, Red Hat Text for text
    LAYOUT laptop: rose band with title, then form | statement side by side; phone: title, result bar, form, chart */
-:root{color-scheme:light dark;--bg:light-dark(#f4ede3,#1a1412);--panel:light-dark(#fffdf9,#241c19);--soft:light-dark(#ebe1d3,#2f2521);--ink:light-dark(#2b1d1a,#f3ebe2);--mut:light-dark(#6f6158,#bfb1a5);--line:light-dark(#ddd0bf,#433631);--acc:light-dark(#7b1e2b,#d9707f);--accd:light-dark(#5e1520,#e8949f);--neg:light-dark(#7a6b62,#9d8f86);--good:light-dark(#2f6b4f,#79c29c);--warnbg:light-dark(#fff3d6,#3a2c10);--warnink:light-dark(#5a4300,#f3d79a)}
+:root{color-scheme:light;--bg:#f4ede3;--panel:#fffdf9;--soft:#ebe1d3;--ink:#2b1d1a;--mut:#6f6158;--line:#ddd0bf;--acc:#7b1e2b;--accd:#5e1520;--neg:#7a6b62;--good:#2f6b4f;--warnbg:#fff3d6;--warnink:#5a4300}
+@supports (color:#000;color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#f4ede3,#1a1412);--panel:light-dark(#fffdf9,#241c19);--soft:light-dark(#ebe1d3,#2f2521);--ink:light-dark(#2b1d1a,#f3ebe2);--mut:light-dark(#6f6158,#bfb1a5);--line:light-dark(#ddd0bf,#433631);--acc:light-dark(#7b1e2b,#d9707f);--accd:light-dark(#5e1520,#e8949f);--neg:light-dark(#7a6b62,#9d8f86);--good:light-dark(#2f6b4f,#79c29c);--warnbg:light-dark(#fff3d6,#3a2c10);--warnink:light-dark(#5a4300,#f3d79a)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -22,7 +23,7 @@ h1,h2,h3,.fig-num{font-family:"Red Hat Display",system-ui,sans-serif;letter-spac
 a{color:var(--acc)}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.top{background:light-dark(#7b1e2b,#4a121b);color:#fbf3ea}
+.top{background:#7b1e2b;background:light-dark(#7b1e2b,#4a121b);color:#fbf3ea}
 .top a{color:#fff}
 .top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 .top h1{margin:0;font-size:clamp(32px,4.4vw,50px);font-weight:900;text-wrap:balance}
@@ -37,7 +38,7 @@ legend{font:700 13px "Red Hat Text",sans-serif;color:var(--acc);margin-bottom:4p
 label{display:block;font-weight:700;margin:14px 0 6px}
 label small{font-weight:400;color:var(--mut)}
 select,input[type=number]{width:100%;font:16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
-select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
 .rowv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .rowv output{font:700 18px "Red Hat Display",sans-serif;color:var(--acc);white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--acc);height:44px;margin:0}
@@ -45,7 +46,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px;margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 button{font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
 button.solid{background:var(--acc);color:#fbf3ea}
-button:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+button:hover{background:var(--soft);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 button.solid:hover{background:var(--accd)}
 .statement{display:grid;gap:24px}
 .verdict{font-size:16px;color:var(--mut);margin:0}
@@ -102,7 +103,7 @@ td{font-variant-numeric:tabular-nums}
 .more .in{padding:0 20px 20px}
 footer{background:var(--soft);color:var(--mut);font-size:14px}
 .sticky{display:none}
-@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.sticky{display:flex;position:sticky;top:0;z-index:5;background:light-dark(#7b1e2b,#4a121b);color:#fff;justify-content:space-between;gap:12px;padding:10px 16px;font-weight:700}.top .meta{text-align:left}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.sticky{display:flex;position:sticky;top:0;z-index:5;background:#7b1e2b;background:light-dark(#7b1e2b,#4a121b);color:#fff;justify-content:space-between;gap:12px;padding:10px 16px;font-weight:700}.top .meta{text-align:left}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.frow{grid-template-columns:minmax(0,1fr) max-content}.frow .track{grid-column:1/-1;grid-row:2}.fig{min-height:260px}}
 @media(prefers-reduced-motion:no-preference){#curve{transition:d .35s}}
 </style>

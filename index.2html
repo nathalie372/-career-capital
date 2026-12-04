@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a money tool, private-bank calm, one strong result
+   IDEA   an investment statement for your degree: inputs on the left, the return printed large on the right
+   PICTURE the cumulative discounted gain of the Master, a filled curve crossing zero at the break-even age
+   COLOUR beige ground #f4ede3, garnet #7b1e2b band and accent, warm ink #2b1d1a, ivory panels; night #1a1412
+   TYPE   Red Hat Display for titles and figures, Red Hat Text for text
+   LAYOUT laptop: rose band with title, then form | statement side by side; phone: title, result bar, form, chart */
+:root{color-scheme:light;--bg:#f4ede3;--panel:#fffdf9;--soft:#ebe1d3;--ink:#2b1d1a;--mut:#6f6158;--line:#ddd0bf;--acc:#7b1e2b;--accd:#5e1520;--neg:#7a6b62;--good:#2f6b4f;--warnbg:#fff3d6;--warnink:#5a4300}
+@supports (color:#000;color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#f4ede3,#1a1412);--panel:light-dark(#fffdf9,#241c19);--soft:light-dark(#ebe1d3,#2f2521);--ink:light-dark(#2b1d1a,#f3ebe2);--mut:light-dark(#6f6158,#bfb1a5);--line:light-dark(#ddd0bf,#433631);--acc:light-dark(#7b1e2b,#d9707f);--accd:light-dark(#5e1520,#e8949f);--neg:light-dark(#7a6b62,#9d8f86);--good:light-dark(#2f6b4f,#79c29c);--warnbg:light-dark(#fff3d6,#3a2c10);--warnink:light-dark(#5a4300,#f3d79a)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-num{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:#7b1e2b;background:light-dark(#7b1e2b,#4a121b);color:#fbf3ea}
+.top a{color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(32px,4.4vw,50px);font-weight:900;text-wrap:balance}
+.top p{margin:6px 0 0;max-width:60ch;font-size:17px;opacity:.95}
+.top .meta{font-size:14px;opacity:.9;text-align:right}
+.main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.form h2,.panel h2{font-size:20px;margin:0 0 4px}
+.form .hint{color:var(--mut);font-size:14px;margin:0 0 6px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:700 13px "Red Hat Text",sans-serif;color:var(--acc);margin-bottom:4px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mut)}
+select,input[type=number]{width:100%;font:16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.rowv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rowv output{font:700 18px "Red Hat Display",sans-serif;color:var(--acc);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px;margin:0}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+button.solid{background:var(--acc);color:#fbf3ea}
+button:hover{background:var(--soft);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+button.solid:hover{background:var(--accd)}
+.statement{display:grid;gap:24px}
+.verdict{font-size:16px;color:var(--mut);margin:0}
+.fig-num{font-size:clamp(44px,6.5vw,76px);font-weight:900;margin:2px 0 4px;white-space:nowrap}
+.pos{color:var(--good)}.negv{color:var(--acc)}
+.answer{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin:0;font-family:"Red Hat Display",sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--soft);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.kpi b{display:block;font:700 24px "Red Hat Display",sans-serif;white-space:nowrap}
+.fig{position:relative;min-height:320px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Red Hat Text",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.warn{background:var(--warnbg);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:12px}
+.empty{padding:40px 10px;text-align:center;color:var(--mut);font-size:18px}
+.cash{display:grid;gap:8px}
+.bar{display:flex;height:28px;border-radius:8px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.legend b{color:var(--ink);white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.frow{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.frow.me{font-weight:700}
+.track{position:relative;height:16px}
+.track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.track i{position:absolute;top:0;height:100%;border-radius:4px}
+.frow .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td{font-variant-numeric:tabular-nums}
+.sec h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 6px}
+.sec .lead{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.step{background:var(--soft);border-radius:12px;padding:14px 16px}
+.step h3{margin:0 0 4px;font-size:18px}
+.step .eq{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:17px;margin:6px 0;overflow-wrap:anywhere}
+.step p{margin:4px 0 0;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);margin-right:8px}
+.src td{white-space:normal;text-align:left;vertical-align:top}
+.src td:first-child{font-weight:700;width:30%}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.limits li{border-left:3px solid var(--acc);padding:4px 0 4px 12px;font-size:15px}
+.limits b{display:block;font-size:16px}
+.more{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.more>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;min-height:56px;font:700 clamp(19px,2vw,22px) "Red Hat Display",sans-serif;letter-spacing:-.01em}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"+";font-size:26px;color:var(--acc);line-height:1}
+.more[open]>summary::after{content:"−"}
+.more>summary small{display:block;font:400 14px "Red Hat Text",sans-serif;color:var(--mut);letter-spacing:0}
+.more .in{padding:0 20px 20px}
+footer{background:var(--soft);color:var(--mut);font-size:14px}
+.sticky{display:none}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.sticky{display:flex;position:sticky;top:0;z-index:5;background:#7b1e2b;background:light-dark(#7b1e2b,#4a121b);color:#fff;justify-content:space-between;gap:12px;padding:10px 16px;font-weight:700}.top .meta{text-align:left}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.frow{grid-template-columns:minmax(0,1fr) max-content}.frow .track{grid-column:1/-1;grid-row:2}.fig{min-height:260px}}
+@media(prefers-reduced-motion:no-preference){#curve{transition:d .35s}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<div><h1>Career Capital</h1><p>Should you start working after your Bachelor, or do a two-year Master first? Answer five questions and see what the Master is worth to you, in francs of today.</p></div>
+<div class="meta">Swiss university graduates · FSO data, cohort 2020<br>Fees 2026-27 · rate updated <span id="ratedate"></span></div>
+</div></header>
+<div class="sticky" id="sticky" aria-live="polite"><span>Master vs work now</span><span id="stickyv">—</span></div>
+
+<main class="band"><div class="wrap main">
+<form class="panel form" id="form" autocomplete="off">
+<h2>Your situation</h2>
+<p class="hint" id="exnote">Example answers are filled in. Change them to yours.</p>
+<fieldset><legend>Your studies</legend>
+<label for="field">Field of your Bachelor and Master</label>
+<select id="field"><option value="">Choose your field</option><option value="econ">Economics</option><option value="hum">Humanities and social sciences</option><option value="sci">Exact and natural sciences</option><option value="tech">Technical sciences</option><option value="law">Law</option><option value="med">Medicine and pharmacy</option><option value="inter">Interdisciplinary and other</option></select>
+<p class="note" id="sexnote"></p><div id="sexwrap" hidden><label for="sex">Salaries for</label><select id="sex"><option value="B">Women and men together</option><option value="F">Women</option><option value="M">Men</option></select><p class="note">The FSO publishes separate values for this field.</p></div>
+<p id="jserr" class="note" hidden style="color:#8a1c2b;font-weight:700"></p><label for="uni">University of the Master</label><select id="uni"><option value="unil" selected>Lausanne (UNIL)</option><option value="unige">Geneva (UNIGE)</option><option value="unine">Neuchâtel (UNINE)</option><option value="unifr">Fribourg (UNIFR)</option><option value="unibe">Bern (UniBE)</option><option value="unibas">Basel (UniBAS)</option><option value="uzh">Zurich (UZH)</option><option value="unilu">Lucerne (UniLU)</option><option value="hsg">St. Gallen (HSG)</option><option value="usi">Lugano (USI)</option><option value="eth">ETH Zurich</option><option value="epfl">EPFL</option></select>
+<label for="origin">Where you got your maturité</label>
+<select id="origin"><option value="ch">In Switzerland (Swiss fee)</option><option value="fo">Abroad (foreign fee)</option></select>
+</fieldset>
+<fieldset><legend>You</legend>
+<div class="rowv"><label for="age">Age when you finish the Bachelor</label><output id="agev"></output></div>
+<input id="age" type="range" min="21" max="35" step="1">
+<div class="rowv"><label for="rate">How much you plan to work</label><output id="ratev"></output></div>
+<input id="rate" type="range" min="25" max="100" step="5">
+</fieldset>
+<fieldset><legend>Your money</legend>
+<label for="fee">Master fees, all 4 semesters <small>(CHF)</small></label><input id="fee" type="number" min="0" max="50000" step="10" inputmode="numeric">
+<p class="note" id="feesrc"></p>
+<label for="lv">Living costs per month during the Master <small>(CHF)</small></label><input id="lv" type="number" min="0" max="10000" step="50" inputmode="numeric">
+<p class="note" id="lvsrc"></p>
+</fieldset>
+<details><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Advanced: discount rate</summary>
+<div class="rowv"><label for="r">Real discount rate r</label><output id="rv"></output></div>
+<input id="r" type="range" min="-2" max="8" step="0.001">
+<p class="note" id="rnote"></p>
+<div class="btns"><button type="button" id="rnow">Use today's Swiss rate</button></div>
+</details>
+<div class="btns"><button type="button" class="solid" id="pdf">Save as PDF</button><button type="button" id="copy">Copy my result</button><button type="button" id="reset">Start again</button></div>
+<p class="note" id="copied" aria-live="polite"></p>
+</form>
+
+<section class="statement" aria-live="polite">
+<div class="panel" id="res">
+<p class="verdict" id="vsub">Value of the Master minus value of working now, in CHF of today</p>
+<div class="fig-num" id="dnpv">—</div>
+<p class="answer" id="answer"></p>
+<p class="note" id="unc"></p>
+<div class="kpis">
+<div class="kpi"><span>Paid back by</span><b id="be">—</b></div>
+<div class="kpi"><span>Break-even rate r*</span><b id="rs">—</b></div>
+<div class="kpi"><span>Cost of the 2 study years</span><b id="cost">—</b></div>
+<div class="kpi"><span>Years to 65</span><b id="T">—</b></div>
+</div>
+<div class="warn" id="rel" hidden></div>
+<p class="note" id="datasrc"></p>
+</div>
+<div class="panel">
+<h2 id="charttitle">Your running total</h2>
+<p class="note">Discounted gain of the Master, added up year by year, by the age you reach at the end of each year. Below the line, the Master is still paying back its cost.</p>
+<div class="fig" id="figbox"><svg id="chart" role="img" aria-label="Cumulative discounted gain of the Master by age"></svg></div>
+</div>
+<div class="panel cash">
+<h2>Money you need during the Master</h2>
+<p class="note">Not part of the value above: you pay rent and food in both paths. But for two years you have no salary to pay them.</p>
+<div class="fig-num" style="font-size:clamp(32px,4vw,44px)" id="cashv">—</div>
+<div class="bar" id="cashbar"></div>
+<div class="legend" id="cashleg"></div>
+</div>
+</section>
+</div></main>
+
+<section class="band sec" style="padding-top:0"><div class="wrap grid2">
+<div class="panel"><h2>Same answers, other fields</h2><p class="lead">The field drives the answer more than the rate or the fees.</p><div id="fields"></div><p class="note">! = low reliability (few Bachelor-only workers, FSO precision above 5 %, or a Master is required for the job). Rows marked “this university” use the FSO values of your university; the others use the Swiss average of the field.</p></div>
+<div class="panel"><h2>Your two salary paths</h2><p class="lead">Gross yearly salary, CHF of today, at your work rate.</p><div class="scroll"><table id="paths"></table></div></div>
+</div></section>
+
+<section class="band sec" style="padding-top:0"><div class="wrap">
+<details class="more"><summary><span>How the number is computed<small>10 steps, from the FSO tables to your result, with the course week</small></span></summary><div class="in">
+<p class="lead">Every figure on this page is computed live from the source tables. Nothing is typed in by hand.</p>
+<div class="steps" id="steps"></div>
+<h3 style="margin:22px 0 4px;font-size:19px">Does the choice of age curve change the answer?</h3><p class="note" style="margin:0 0 10px">Your answers, with the curve adjusted for each field's occupation (used above) and with the Swiss curve of all employees (T19).</p><div class="scroll"><table id="robust"></table></div><p class="note" id="robustnote"></p></div></details>
+<details class="more"><summary><span>What it does not include<small>Read the result as a well-founded estimate, not a promise</small></span></summary><div class="in">
+<ul class="limits">
+<li><b>Who chooses a Master</b>Observed gap = effect of the Master + difference between the groups. The second part can go either way. A study that compares similar graduates finds a gap of the same size (Glauser et al. 2019).</li>
+<li><b>Taxes</b>Salaries are gross. Progressive taxes make the gain smaller.</li>
+<li><b>Exactly 2 years, no student job</b>A longer Master lowers the gain; a job on the side raises it.</li>
+<li><b>One career, no breaks</b>Work until 65 in Switzerland, in the same field, without unemployment.</li>
+<li><b>A bend at year 5</b>Years 1 to 5 follow the FSO graduate data (fast growth); after year 5 the slower Swiss age curve takes over, in both paths.</li>
+<li><b>After year 5</b>Both paths follow the Swiss age curve from every age (FSO T19), adjusted for one occupation group (FSO T17) that we link to your field (economics → business and administration professionals, and so on). No general real wage growth is added: real wages in 2025 were still below 2020 (FSO wage index 2025: 99.2 points, base 2020 = 100).</li>
+<li><b>The gap at year 5 lasts for life</b>After year 5, the Master salary stays the same % above the work salary until 65. This is the main source of the large values in technical and interdisciplinary fields.</li>
+<li><b>Inflation and rate</b>We use inflation of the last 12 months (1.5 %). Expected inflation is probably lower; a higher real rate lowers the value (third test under “How the number is computed”).</li>
+<li><b>Salary 1 year after the Bachelor</b>The FSO removes Master students only from the 5-year survey. The 1-year Bachelor salary may include people who work while they study, which would make the gain look larger.</li>
+<li><b>Unemployment</b>Not included. One year after the degree, 6.4 % of university Master graduates were unemployed in 2025 (FSO, 27.08.2026); there is no comparable figure for Bachelor-only graduates.</li>
+<li><b>Your age</b>The starting salary does not depend on your age when you graduate; the FSO gives age only for all fields mixed.</li>
+<li><b>Fees stay at 2026-27</b>Some universities raise fees later (USI, foreign rate: CHF 5,000 per semester from 2027-28).</li>
+<li><b>Women and men</b>Offered only for economics, humanities and exact sciences, where the FSO publishes both sexes. Then the graduate salaries and the age curve after year 5 are those of the chosen sex.</li>
+</ul></div></details>
+<details class="more" id="aibox"><summary><span>AI use and a fair comparison<small>How AI helped build this tool, and how to check an AI answer against it</small></span></summary><div class="in">
+<h3 style="margin:6px 0 4px;font-size:19px">How we used AI</h3>
+<p>This tool was built by Nathaelle and Nika (HEC Lausanne, Mathematics for Economics and Finance, 2026). We used Claude (Anthropic), a general AI assistant, to help write the code, check that the FSO numbers were copied correctly, and explain methods. We chose the question, the model and the sources. Every number in the app was checked against the original FSO files. We are responsible for every formula and claim, and we can explain the central calculation ourselves.</p>
+<h3 style="margin:18px 0 4px;font-size:19px">Ask a general AI the same question</h3>
+<p class="note" style="margin:0 0 8px">This prompt uses your answers above. Paste it into any AI assistant, then compare its answer with the result of this tool.</p>
+<textarea id="aiprompt" readonly rows="9" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--line,#d8cfc4);background:#fff"></textarea>
+<div class="btns"><button type="button" id="aicopy">Copy the prompt</button></div>
+<p class="note" id="aicopied" aria-live="polite"></p>
+<p id="aiours" style="font-weight:700"></p>
+<h3 style="margin:18px 0 4px;font-size:19px">What to check in the AI answer</h3>
+<ul class="limits">
+<li><b>Specify</b>The field, the university and its fees, your age, your work rate, the horizon (until 65) and a real discount rate. Without them, the AI has to guess.</li>
+<li><b>Verify</b>Which salary data it used (source, year, median or mean), whether it counts the two years without salary and the fees, and whether its rate is real or nominal.</li>
+<li><b>Interpret</b>What happens after year 5, whether it gives a range or only one number, and whether it says the gap is partly selection, not only the effect of the degree.</li>
+</ul>
+<h3 style="margin:18px 0 4px;font-size:19px">What this tool adds</h3>
+<ul class="limits">
+<li><b>Repeatable</b>The same answers always give the same result, year by year.</li>
+<li><b>Traceable</b>Every input comes from a named FSO sheet or an official university page (see Sources).</li>
+<li><b>Scenario control</b>You can change the field, the university, the work rate or the rate and see the effect at once.</li>
+<li><b>Clear assumptions and uncertainty</b>The limits are listed, and the simulation shows how sure the answer is.</li>
+</ul>
+<p class="note">If an AI gives a correct answer, that is fine: this tool does not try to prove that AI cannot solve the problem. Our recorded comparison (model, date, prompt, answer and our check) is in the project report.</p>
+</div></details>
+<details class="more"><summary><span>Sources<small>Official Swiss statistics and university pages, with links</small></span></summary><div class="in">
+<div class="scroll"><table class="src" id="src"></table></div></div></details>
+</div></section>
+
+<footer class="band"><div class="wrap">Career Capital · Financial Tool Project, Mathematics for Economics and Finance, HEC Lausanne, 2026 · Nathaelle Rossi and Nika · Not financial advice.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+window.addEventListener('error',function(e){var b=document.getElementById('jserr');if(b){b.hidden=false;b.textContent='Something went wrong in this browser: '+e.message+' (line '+e.lineno+'). Please reload the page.';}});
+</script>
+<script>
+(function(){'use strict';
+// ===== DATA (all from FSO files, see Sources) =====
+const CELLS={ // FSO su-f-15.11.03.27, TA3Z61-11, cohort 2020, work in CH, median, real CHF/yr, full-time [B1,B5,M1,M5]; B = both sexes (main), F/M = check
+ econ:{B:[78400,100000,91200,111000],F:[78100,97500,90400,110000],M:[79700,102000,92500,112500]},
+ hum:{B:[74400,86700,85100,100000],F:[74400,85500,85100,99000],M:[72900,87500,84000,100000]},
+ sci:{B:[73400,93600,79700,98000],F:[63600,90000,77800,96000],M:[79500,100000,80100,100000]},
+ tech:{B:[53200,80400,85100,98000],F:null,M:[52300,85300,86400,100000]},
+ law:{B:[69100,96000,66500,110000],F:null,M:null},
+ med:{B:[63800,91000,93600,105000],F:null,M:null},
+ inter:{B:[69100,78000,85100,97700],F:null,M:null}
+};
+const VK={ // FSO VK (%) of the 4 cells, same order
+ econ:{B:[1.6,2.0,0.7,1.0],F:[3.0,2.7,0.2,2.2],M:[2.4,2.5,1.2,1.5]},
+ hum:{B:[1.5,1.1,0.2,0.8],F:[1.3,1.3,0.7,0.5],M:[4.4,3.6,0.6,1.4]},
+ sci:{B:[3.8,3.5,0.6,1.0],F:[6.7,4.3,1.3,1.0],M:[3.9,5.2,1.2,1.3]},
+ tech:{B:[9.4,5.0,0.8,0.9],M:[15.4,6.4,0.8,1.0]},
+ law:{B:[5.3,4.9,2.0,0.9]},med:{B:[11.9,3.6,0.9,0.3]},inter:{B:[5.1,8.5,1.3,2.1]}
+};
+const SPECIAL={law:'a Master is needed for the bar exam, so Bachelor-only workers are a special group',med:'a Master is needed to work as a doctor, so Bachelor-only workers are a special group'};
+const AGE=[ // FSO ESS, file je-f-03.04.01.01.09: median monthly wage, all employees (women + men, all occupations), CH: [year, 20-29, 30-39, 40-49, 50-64/65]
+ [2024,5623,7055,7628,7820],[2022,5447,6779,7415,7565],[2020,5301,6665,7311,7436],[2018,5194,6563,7200,7355],[2016,5143,6509,7131,7300],[2014,5085,6454,6985,7266],[2012,5049,6564,7119,7215]];
+const AGE_S={ // same FSO ESS file, columns Femmes and Hommes (checked 02.12.2026)
+ F:[[2024, 5575, 6942, 7168, 7147], [2022, 5372, 6641, 6929, 6883], [2020, 5192, 6494, 6767, 6702], [2018, 5072, 6387, 6596, 6604], [2016, 4997, 6293, 6499, 6539], [2014, 4948, 6200, 6330, 6508], [2012, 4875, 6287, 6313, 6270]],
+ M:[[2024, 5654, 7132, 7943, 8355], [2022, 5500, 6870, 7734, 8090], [2020, 5379, 6763, 7685, 7958], [2018, 5292, 6670, 7594, 7871], [2016, 5233, 6634, 7534, 7820], [2014, 5177, 6593, 7414, 7737], [2012, 5175, 6732, 7632, 7817]]};
+const MID=[25,35,45,57.5]; // assumed mid-points of the age groups
+const PT={B:[[0.9,1],[0.75,7209/7102],[0.5,6758/7102],[0.25,6118/7102]],F:[[0.9,1],[0.75,7021/6599],[0.5,6784/6599],[0.25,6128/6599]],M:[[0.9,1],[0.75,7595/7308],[0.5,6670/7308],[0.25,6085/7308]]}; // ESS 2024 T18 (je-f-03.04.01.01.18)
+// ===== least squares: ln w = a + b age + c age^2 + d (year-2012) =====
+function fit(D,M){M=M||MID;const X=[],y=[];D.forEach(r=>M.forEach((a,i)=>{if(r[i+1]>0){X.push([1,a,a*a,r[0]-2012]);y.push(Math.log(r[i+1]));}}));
+ const n=4,A=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>X.reduce((s,x)=>s+x[i]*x[j],0))),B=[...Array(n)].map((_,i)=>X.reduce((s,x,k)=>s+x[i]*y[k],0));
+ for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[B[i],B[p]]=[B[p],B[i]];
+  for(let r=0;r<n;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];B[r]-=f*B[i];}}
+ const beta=B.map((v,i)=>v/A[i][i]);const ym=y.reduce((s,v)=>s+v,0)/y.length;const pred=X.map(x=>x.reduce((s,v,j)=>s+v*beta[j],0));
+ const r2=1-y.reduce((s,v,i)=>s+(v-pred[i])**2,0)/y.reduce((s,v)=>s+(v-ym)**2,0);return {beta,r2,n:y.length};}
+const FITS={B:fit(AGE),F:fit(AGE_S.F),M:fit(AGE_S.M)};
+// FSO ESS T17 (je-e-03.04.01.02.47): median monthly wage by occupation (CH-ISCO-19, 2 digits), age group (<=29, 30-49, 50+) and sex, 2012-2024 · checked 03.12.2026
+const T17={"T":{"B":[[2024,5570,7288,7806],[2022,5399,7042,7553],[2020,5253,6933,7426],[2018,5158,6826,7341],[2016,5097,6783,7297],[2014,5036,6705,7264],[2012,5000,6825,7187]],"F":[[2024,5514,7038,7135],[2022,5312,6751,6867],[2020,5140,6606,6687],[2018,5020,6474,6584],[2016,4951,6392,6528],[2014,4887,6265,6501],[2012,4814,6298,6237]],"M":[[2024,5607,7471,8344],[2022,5459,7226,8080],[2020,5340,7143,7949],[2018,5254,7057,7860],[2016,5199,7037,7823],[2014,5143,6973,7738],[2012,5142,7155,7790]]},"2":{"B":[[2024,6783,9125,10681],[2022,6595,8810,10322],[2020,6500,8755,10278],[2018,6435,8653,10098],[2016,6342,8484,9994],[2014,6274,8455,9992],[2012,6361,8697,10143]],"F":[[2024,6766,8705,9834],[2022,6538,8373,9453],[2020,6483,8288,9322],[2018,6401,8139,9167],[2016,6309,8012,9089],[2014,6193,7900,8868],[2012,6270,8145,9020]],"M":[[2024,6801,9558,11487],[2022,6667,9290,11138],[2020,6530,9221,11160],[2018,6496,9168,11010],[2016,6406,8993,10884],[2014,6389,9002,10936],[2012,6463,9128,11021]]},"21":{"B":[[2024,6734,8801,10670],[2022,6538,8491,10394],[2020,6471,8452,10459],[2018,6219,8235,10223],[2016,6271,8015,10040],[2014,6124,8183,10209],[2012,6059,8262,10122]],"F":[[2024,6303,8171,9581],[2022,6094,7745,9318],[2020,5882,7656,9221],[2018,5770,7222,9221],[2016,5808,7014,8665],[2014,5460,7122,9101],[2012,5490,7035,8253]],"M":[[2024,6898,8995,10831],[2022,6696,8686,10503],[2020,6663,8669,10568],[2018,6422,8508,10275],[2016,6371,8267,10181],[2014,6397,8377,10322],[2012,6375,8508,10196]]},"22":{"B":[[2024,6642,8152,8968],[2022,6388,7849,8582],[2020,6290,7704,8380],[2018,6230,7650,8379],[2016,6204,7612,8227],[2014,6156,7589,8190],[2012,6122,7535,8111]],"F":[[2024,6637,8014,8595],[2022,6358,7716,8267],[2020,6265,7556,8028],[2018,6198,7490,8045],[2016,6176,7471,7946],[2014,6116,7432,7902],[2012,6102,7374,7820]],"M":[[2024,6663,8627,11125],[2022,6552,8299,10451],[2020,6439,8234,11134],[2018,6393,8181,10712],[2016,6366,8128,10315],[2014,6353,8094,10476],[2012,6308,8069,10345]]},"24":{"B":[[2024,6706,9707,11215],[2022,6663,9586,10926],[2020,6592,9555,10662],[2018,6381,9347,10508],[2016,6543,9106,10290],[2014,6280,9287,10433],[2012,6300,9057,9875]],"F":[[2024,6566,8993,9792],[2022,6449,8851,9463],[2020,6457,8737,9276],[2018,6179,8349,8946],[2016,6329,8195,8563],[2014,6011,8280,8615],[2012,6020,8252,8516]],"M":[[2024,6857,10436,12000],[2022,6852,10308,11664],[2020,6762,10229,11296],[2018,6602,10117,11305],[2016,6740,9807,11038],[2014,6517,9972,11011],[2012,6607,9632,10425]]},"26":{"B":[[2024,6707,9064,10326],[2022,6649,8750,9916],[2020,6604,8751,9846],[2018,6385,8724,9743],[2016,6499,8612,9682],[2014,6430,8523,9747],[2012,5932,8524,9554]],"F":[[2024,6884,8913,9960],[2022,6709,8566,9520],[2020,6722,8533,9493],[2018,6424,8489,9341],[2016,6586,8334,9204],[2014,6368,8303,9154],[2012,5968,8178,8829]],"M":[[2024,6422,9380,10723],[2022,6500,9027,10438],[2020,6341,9160,10147],[2018,6300,9193,10112],[2016,6357,8937,10026],[2014,6510,8871,10128],[2012,5862,8897,10193]]}};
+const MID3=[25,39.5,57]; // assumed mid-points of the T17 age groups
+const OCC={econ:'24',hum:'26',sci:'21',tech:'21',law:'26',med:'22',inter:'2'}; // field of study -> occupation group (our assumption)
+const OCCN={T:'all employees',2:'professionals (ISCO 2)',21:'science and engineering professionals (ISCO 21)',22:'health professionals (ISCO 22)',24:'business and administration professionals (ISCO 24)',26:'legal, social and cultural professionals (ISCO 26)'};
+const OFITS={};for(const k in T17){OFITS[k]={};for(const s of ['B','F','M'])OFITS[k][s]=fit(T17[k][s],MID3);}
+// FSO ESS T19 (je-f-03.04.01.07.19): median monthly wage for every age 22-64, all employees, 2022 and 2024 · checked 03.12.2026
+const T19={"B":[[2024,5096,5244,5418,5608,5795,6021,6183,6409,6578,6717,6876,6970,7147,7161,7225,7305,7410,7444,7507,7525,7522,7561,7623,7691,7694,7716,7739,7750,7859,7786,7794,7807,7764,7750,7800,7819,7845,7861,7886,7793,7837,7793,8028],[2022,4897,5048,5212,5417,5638,5802,6000,6181,6283,6490,6619,6693,6808,6935,6975,7053,7156,7166,7196,7278,7347,7416,7442,7480,7500,7505,7521,7565,7513,7518,7519,7500,7523,7567,7562,7583,7570,7606,7545,7667,7552,7563,8000]],"F":[[2024,4992,5159,5358,5606,5759,6010,6189,6395,6594,6669,6839,6922,7040,7056,7080,7140,7143,7149,7120,7208,7200,7187,7161,7195,7182,7186,7137,7140,7171,7169,7218,7136,7170,7079,7166,7197,7227,7130,7147,7011,7061,7029,7424],[2022,4801,4940,5140,5400,5605,5774,5984,6154,6196,6437,6548,6611,6708,6758,6774,6893,6876,6835,6933,6900,6963,7000,6945,6986,6936,6908,6875,6864,6868,6803,6906,6902,6825,6921,6946,6919,6883,6883,6876,6876,6742,6798,7281]],"M":[[2024,5159,5297,5462,5614,5816,6032,6176,6419,6558,6750,6911,7002,7210,7254,7318,7413,7600,7608,7755,7720,7730,7770,7943,8046,8123,8132,8245,8147,8372,8304,8315,8372,8278,8355,8281,8320,8424,8446,8515,8359,8376,8352,8252],[2022,4992,5136,5287,5431,5673,5819,6016,6190,6341,6509,6651,6738,6862,7059,7111,7150,7333,7372,7333,7486,7594,7666,7740,7841,7875,7936,8060,8070,8017,8077,8048,8026,8095,8130,8125,8084,8037,8160,8059,8271,8057,8064,8221]]};
+const AGES19=Array.from({length:43},(_,i)=>22+i);
+const BASE={B:fit(T19.B,AGES19),F:fit(T19.F,AGES19),M:fit(T19.M,AGES19)}; // Swiss age curve from every single age (no mid-point assumption)
+const TILT={};for(const k in T17){if(k==='T')continue;TILT[k]={};for(const s of ['B','F','M'])TILT[k][s]=fit(T17[k][s].map((r,i)=>[r[0],r[1]/T17.T[s][i][1],r[2]/T17.T[s][i][2],r[3]/T17.T[s][i][3]]),MID3);} // occupation minus all employees, same T17 age groups
+const curveOf=(field,sex)=>{const k=OCC[field],bs=BASE[sex]||BASE.B;if(!k)return bs;const t=TILT[k][sex]||TILT[k].B;return {beta:[0,bs.beta[1]+t.beta[1],bs.beta[2]+t.beta[2]],n:bs.n+t.n,r2:bs.r2,tr2:t.r2,base:bs,tilt:t};};
+// FSO TA3Z61-9: graduates' median salary by age at the survey (UH, all fields, work in Switzerland) - used only as a robustness check
+const AGEF={B1:{T:74400,g:[69100,74400,85700,95700,101500]},B5:{T:90000,g:[null,85800,92400,100000,110000]},M1:{T:85100,g:[79700,85700,89800,93600,99000]},M5:{T:103000,g:[null,100000,104000,103800,114000]}};
+const ageFac=(k,a)=>{let i=a<=25?0:a<=30?1:a<=35?2:a<=40?3:4;const d=AGEF[k];while(d.g[i]==null)i++;return d.g[i]/d.T;};
+const Pq=(a,q)=>Math.exp(q[1]*a+q[2]*a*a);const FIT=FITS.B;const P=(a,s)=>{const q=(FITS[s]||FITS.B).beta;return Math.exp(q[1]*a+q[2]*a*a);};
+function ptf(sex,p){for(const [lo,f] of PT[sex]) if(p>=lo-1e-9) return f;return PT[sex][3][1];}
+function reliability(field,sex){const v=(VK[field]||{})[sex];if(!v)return null;const m=Math.max(...v);return {maxVK:m,low:m>5||!!SPECIAL[field],why:SPECIAL[field]||(m>5?'a FSO precision (VK) above 5 %':'')};}
+function paths(o){const [b1,b5,m1,m5]=o.cells,T=65-o.age,q=o.rate*ptf(o.sex,o.rate),w=[],s=[],B=o.q||(o.field?curveOf(o.field,o.sex):(FITS[o.sex]||FITS.B)).beta;
+ for(let t=1;t<=T;t++){const k=t;let x=b1*(b5/b1)**((Math.min(k,5)-1)/4);if(k>5)x*=Pq(o.age-1+k,B)/Pq(o.age+4,B);w.push(x*q);
+  if(t<=2){s.push(-o.fee/2);continue;}const k2=t-2;let z=m1*(m5/m1)**((Math.min(k2,5)-1)/4);if(k2>5)z*=Pq(o.age+1+k2,B)/Pq(o.age+6,B);s.push(z*q);}
+ return {w,s,T};}
+function dnpv(o,r){const {w,s}=paths(o);return w.reduce((acc,_,i)=>acc+(s[i]-w[i])/(1+r)**(i+1),0);}
+function rstar(o){let lo=-0.05,hi=0.30,flo=dnpv(o,lo),fhi=dnpv(o,hi);if(flo*fhi>0)return null;for(let i=0;i<80;i++){const m=(lo+hi)/2,fm=dnpv(o,m);if(flo*fm<=0){hi=m;}else{lo=m;flo=fm;}}return (lo+hi)/2;}
+function breakEven(o,r){const {w,s}=paths(o);let c=0;const cum=w.map((_,i)=>c+=(s[i]-w[i])/(1+r)**(i+1));if(cum[cum.length-1]<=0)return {age:null,cum};const i=cum.findIndex(v=>v>0);return {age:o.age+i+1,cum};} // age reached at the END of the first year with a positive running total (flows are discounted at year end)
+const Y10=0.00633, INFL=0.015; // 📊 SNB: yield of Confederation bonds (Rendement ob. CH), 02.12.2026, screenshot data/04_discount_rate/SNB_bond_yield_2026-12-02.png · 📊 FSO: CPI Oct 2026 vs Oct 2025, published 03.11.2026
+const RNOW=(1+Y10)/(1+INFL)-1; // Fisher: real rate
+const UNIS={ // total per semester (CHF: tuition + other compulsory fees), Swiss / foreign rate, academic year 2026-27 · checked 02.12.2026 against swissuniversities · file data/05_studies_and_context/Swiss_university_master_fees_2026-12-02.csv
+ unil:{n:'Lausanne (UNIL)',ch:580,fo:580,u:'https://unil.ch/immat/en/home/menuinst/futurs-etudiants/sinscrire/les-taxes-semestrielles.html',lv:2100,lt:'UNIL: about CHF 2,100 per month',lu:'https://unil.ch/unil/en/home/menuinst/etudier/mobilite-et-echange/etudiantes-et-etudiants-internationaux/sinstaller-a-lausanne/assurances-et-finances.html'},
+ unige:{n:'Geneva (UNIGE)',ch:500,fo:500,u:'https://unige.ch/index.php/download_file/view/608/222',lv:1850,lt:'UNIGE: CHF 1,800 to 1,900 per month',lu:'https://www.unige.ch/exchange/incoming/pourquoi-venir-lunige/etudiants/mobilite-monde-etudiants/4-preparer-son-sejour/budget'},
+ unine:{n:'Neuchâtel (UNINE)',ch:515,fo:790,u:'https://www.unine.ch/media/wp-content/uploads/sites/17/UNINE_guide_etudes.pdf',lv:2240,lt:'UNINE: CHF 1,700 to 2,780 per month for a student who rents',lu:'https://unine.ch/etudier/wp-content/uploads/sites/23/UNINE_Budget-mensuel.pdf'},
+ unifr:{n:'Fribourg (UNIFR)',ch:835,fo:985,u:'https://www.unifr.ch/studies/fr/organisation/prestations-admin-etudiants/taxes-universitaires/',lv:1750,lt:'UNIFR: CHF 1,600 to 1,900 per month',lu:'https://www.unifr.ch/studies/en/choose-fribourg/habiter-fribourg.html'},
+ unibe:{n:'Bern (UniBE)',ch:909,fo:2609,u:'https://www.unibe.ch/unibe/portal/content/e1006/e7408/e20292/e175073/e1766093/Fees_fromfall2026_eng.pdf',lv:2000,lt:'University of Bern: about CHF 2,000 per month',lu:'https://www.climatestudies.unibe.ch/study_programs/faq/residence__living/index_eng.html'},
+ unibas:{n:'Basel (UniBAS)',ch:850,fo:850,u:'https://www.unibas.ch/en/Studies/Before-My-Studies/Application-Admission/Tuition-Fees-.html',lv:2150,lt:'University of Basel: CHF 1,300 to 2,150 per month depending on housing (2,150 = own housing)',lu:'https://www.unibas.ch/de/Studium/Im-Studium/Campus-Stories/Welche-Kosten-kommen-im-Studium-auf-mich-zu-.html'},
+ uzh:{n:'Zurich (UZH)',ch:779,fo:879,u:'https://uzh.ch/en/studies/application/fees.html',lv:2200,lt:'UZH: at least CHF 2,200 per month',lu:'https://www.uzh.ch/de/studies/planning/finances.html'},
+ unilu:{n:'Lucerne (UniLU)',ch:815,fo:1115,u:'https://www.swissuniversities.ch/fr/themes/enseignement-et-etudes/informations-etudes/taxes-detudes/taxes-detudes-heu',lv:2100,lt:'University of Lucerne: CHF 2,100 per month',lu:'https://www.unilu.ch/en/international/international-degree-seeking-students/costs-of-living/'},
+ hsg:{n:'St. Gallen (HSG)',ch:1524.5,fo:3557.5,u:'https://www.unisg.ch/en/newsdetail/news/accumulated-inflation-cantonal-council-approves-increase-in-tuition-fees-at-hsg/',lv:2175,lt:'HSG (FSO survey SSEE 2024): CHF 2,175 per month',lu:'https://unisg.ch/en/studying/programmes/costs-of-an-hsg-degree'},
+ usi:{n:'Lugano (USI)',ch:2000,fo:4000,u:'https://www.usi.ch/en/education/tuition-and-scholarships',lv:1450,lt:'USI: CHF 1,200 to 1,700 per month',lu:'https://www.ci.inf.usi.ch/?p=642'},
+ eth:{n:'ETH Zurich',ch:804,fo:2264,u:'https://ethz.ch/students/en/studies/financial/tuition-fees.html',lv:1783,lt:'ETH Zurich: CHF 20,000 to 26,000 per year incl. study costs; we use (23,000 − 1,608 tuition) / 12',lu:'https://ethz.ch/de/studium/finanzielles.html'},
+ epfl:{n:'EPFL',ch:780,fo:2240,u:'https://www.epfl.ch/education/studies/en/rules-and-procedures/study-taxes/tuition-fee-other-fees',lv:2393,lt:'EPFL: CHF 2,393 per month without tuition',lu:'https://www.epfl.ch/education/studies/en/financing-study'}};
+const UNICELLS={ // FSO su-f-15.11.03.27, sheet TA3Z61-13 (university x field, cohort 2020, work in Switzerland, median), women and men together [B1,B5,M1,M5] and VK; only where all 4 cells exist
+ hsg:{econ:{c:[85700,106700,101000,121800],vk:[2.7,3.2,2.1,1.4]}},
+ uzh:{hum:{c:[70900,90000,89800,104300],vk:[2.6,2.8,1.2,1.6]},sci:{c:[79500,105000,85100,102000],vk:[7.0,2.9,0.6,1.0]}},
+ unibe:{hum:{c:[66300,80200,85100,103300],vk:[4.5,4.9,1.6,1.7]}},
+ unifr:{hum:{c:[78800,88600,89300,98200],vk:[3.1,2.9,1.2,1.1]}},
+ unige:{hum:{c:[82900,87100,82900,98000],vk:[7.0,4.6,2.0,2.9]}},
+ eth:{tech:{c:[72000,87000,86100,100000],vk:[6.7,3.7,0.6,0.3]}}};
+function uniCells(u,f){return (UNICELLS[u]||{})[f]||null;}
+
+const $=id=>document.getElementById(id);
+const num=v=>Math.round(v).toLocaleString('en-US').replace(/,/g,"'");
+const chf=v=>(v<0?'−':'+')+'CHF '+num(Math.abs(v));
+const FN={econ:'Economics',hum:'Humanities and social sciences',sci:'Exact and natural sciences',tech:'Technical sciences',law:'Law',med:'Medicine and pharmacy',inter:'Interdisciplinary and other'};
+const LOWREL=(f,C)=>{const v=C&&C.vk?C.vk:(VK[f]||{}).B;return !!SPECIAL[f]||!!(v&&Math.max(...v)>5);};
+const RATE_DATE='02.12.2026';
+const DEF={field:'econ',sex:'B',uni:'unil',origin:'ch',age:24,rate:100,r:+(RNOW*100).toFixed(3)};
+const SXN={B:'women and men together',F:'women',M:'men'};
+const hasSex=f=>!!(CELLS[f]&&CELLS[f].F&&CELLS[f].M);
+function showSex(){const f=$('field').value,ok=hasSex(f);$('sexwrap').hidden=!ok;if(!ok)$('sex').value='B';$('sexnote').textContent=f&&!ok?'No choice of women or men for this field: the FSO does not publish its Bachelor salaries by sex (fewer than 25 people).':'';}
+$('uni').innerHTML=Object.entries(UNIS).map(([k,v])=>'<option value="'+k+'">'+v.n+'</option>').join('');
+$('ratedate').textContent=RATE_DATE;
+function setUni(){const U=UNIS[$('uni').value],v=U[$('origin').value];$('fee').value=Math.round(4*v);$('lv').value=U.lv;
+ $('feesrc').innerHTML='CHF '+num(v)+' per semester × 4, official 2026-27 fees.'+($('uni').value==='usi'&&$('origin').value==='fo'?' Rises to CHF 5,000 per semester from 2027-28.':'')+' <a href="'+U.u+'" target="_blank" rel="noopener">Source</a>';
+ $('lvsrc').innerHTML=U.lt+'. Lower if you live with your parents. <a href="'+U.lu+'" target="_blank" rel="noopener">Source</a>';}
+function load(d){$('field').value=d.field;$('sex').value=d.sex||'B';showSex();$('uni').value=UNIS[d.uni]?d.uni:'unil';$('origin').value=d.origin;$('age').value=d.age;$('rate').value=d.rate;$('r').value=d.r;setUni();if(d.fee!=null)$('fee').value=d.fee;if(d.lv!=null)$('lv').value=d.lv;}
+function read(){return{field:$('field').value,sex:hasSex($('field').value)?$('sex').value:'B',uni:$('uni').value,origin:$('origin').value,age:+$('age').value,rate:+$('rate').value,r:+$('r').value,fee:$('fee').value===''?NaN:+$('fee').value,lv:$('lv').value===''?NaN:+$('lv').value};}
+function cellsFor(f,u,s){if(s&&s!=='B'&&hasSex(f))return {c:CELLS[f][s],vk:(VK[f]||{})[s],own:false,sex:s,uniOwn:!!uniCells(u,f)};const UC=uniCells(u,f);return UC?{c:UC.c,vk:UC.vk,own:true,sex:'B'}:{c:(CELLS[f]||{}).B,vk:(VK[f]||{}).B,own:false,sex:'B'};}
+let last=null;
+function run(){const I=read();try{localStorage.setItem('cc-answers',JSON.stringify(Object.assign({rd:RATE_DATE},I)));}catch(e){}
+ $('agev').textContent=I.age+' years';$('ratev').textContent=I.rate+' %';$('rv').textContent=I.r.toFixed(2)+' %';
+ $('rnote').textContent='Today: (1 + '+(Y10*100).toFixed(3)+' %) / (1 + '+(INFL*100).toFixed(1)+' %) − 1 = '+(RNOW*100).toFixed(2)+' %. SNB Confederation bond yield (box “Rendement ob. CH”, the page does not show the maturity), '+RATE_DATE+', and FSO inflation over the last 12 months (October 2026). Above r*, working now wins.';
+ const bad=!I.field?'Choose your field to see your result.':!(I.fee>=0&&I.fee<=50000)?'Fees must be between CHF 0 and 50,000.':'';
+ if(bad){last=null;['dnpv','be','rs','cost','T','stickyv','cashv'].forEach(i=>$(i).textContent='—');$('answer').textContent=bad;$('dnpv').className='fig-num';$('rel').hidden=true;$('datasrc').textContent='';$('chart').innerHTML='';$('paths').innerHTML='';$('fields').innerHTML='';$('cashbar').innerHTML='';$('cashleg').innerHTML='';steps(null,I);return;}
+ const C=cellsFor(I.field,I.uni,I.sex),r=I.r/100,o={cells:C.c,sex:C.sex,field:I.field,rate:I.rate/100,age:I.age,fee:I.fee};
+ const d=dnpv(o,r),rs=rstar(o),B=breakEven(o,r),P2=paths(o),cost=-((P2.s[0]-P2.w[0])/(1+r)+(P2.s[1]-P2.w[1])/(1+r)**2);
+ last={I,C,o,r,d,rs,B,P2,cost};
+ $('dnpv').textContent=chf(d);$('dnpv').className='fig-num '+(d>0?'pos':'negv');$('stickyv').textContent=chf(d);
+ const U=mc(o,C.vk,r);last.U=U;$('answer').textContent=U.p>=0.9?'The Master pays off for you.':U.p<=0.1?'Working now is worth more for you.':'Close call: the Master is better in '+Math.round(U.p*100)+' % of the simulations.';
+ $('unc').textContent=U.n?'FSO data uncertainty: in 95 % of '+U.n+' simulations the value is between '+chf(U.lo)+' and '+chf(U.hi)+'; the Master is better in '+Math.round(U.p*100)+' % of them.':'';
+ $('be').textContent=B.age?'age '+B.age:'never';$('rs').textContent=rs!=null?(rs*100).toFixed(2)+' %':'none';$('cost').textContent='CHF '+num(cost);$('T').textContent=(65-I.age);
+ const mv=C.vk?Math.max(...C.vk):0,low=!!SPECIAL[I.field]||mv>5;$('rel').hidden=!low;
+ $('rel').textContent=low?'Low reliability: '+(SPECIAL[I.field]||'the FSO precision (coefficient of variation) is above 5 % for one of the four salaries ('+mv.toFixed(1)+' %)')+'. Read this as a rough indication.':'';
+ $('datasrc').textContent=C.sex!=='B'?'Swiss average for '+FN[I.field]+', '+SXN[C.sex]+' (FSO TA3Z61-11): Bachelor '+num(C.c[0])+' → '+num(C.c[1])+', Master '+num(C.c[2])+' → '+num(C.c[3])+' (1 and 5 years after).'+(C.uniOwn?' This university has its own FSO values only for women and men together.':''):C.own?'Salaries of '+UNIS[I.uni].n+' graduates in '+FN[I.field]+' (FSO TA3Z61-13): Bachelor '+num(C.c[0])+' → '+num(C.c[1])+', Master '+num(C.c[2])+' → '+num(C.c[3])+' (1 and 5 years after).':'Swiss average for '+FN[I.field]+' (FSO TA3Z61-11): Bachelor '+num(C.c[0])+' → '+num(C.c[1])+', Master '+num(C.c[2])+' → '+num(C.c[3])+' (1 and 5 years after). The FSO has too few cases to show this university on its own.';
+ {const cv=curveOf(I.field,C.sex),pk=-cv.beta[1]/(2*cv.beta[2]);$('datasrc').textContent+=' After year 5: the Swiss age curve (FSO T19, every age), adjusted for '+OCCN[OCC[I.field]]+' (FSO T17), '+SXN[C.sex]+(pk<65&&cv.beta[2]<0?', highest salary at age '+pk.toFixed(0):', still rising at 65')+'.';}
+ $('charttitle').textContent=B.age?'The Master has paid for itself at age '+B.age:'The Master never pays for itself here';
+ draw();cash(I);fields(I,r);table(o,P2);steps(last,I);robust(I,r);}
+function mc(o,vk,r){if(!vk)return {n:0,p:o?(dnpv(o,r)>0?1:0):0};let s=12345;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;},Z=()=>Math.sqrt(-2*Math.log(R()))*Math.cos(2*Math.PI*R());const v=[];for(let k=0;k<2000;k++){const c=o.cells.map((x,i)=>x*(1+vk[i]/100*Z()));v.push(dnpv(Object.assign({},o,{cells:c}),r));}v.sort((a,b)=>a-b);return {n:v.length,lo:v[49],hi:v[1949],p:v.filter(x=>x>0).length/v.length};}
+function draw(){const s=$('chart');if(!last){s.innerHTML='';return;}const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const cum=last.B.cum,a0=last.I.age,n=cum.length,L=W<520?44:60,R=14,T=16,Bt=30,lo=Math.min(0,...cum),hi=Math.max(0,...cum),x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-Bt)*(hi-v)/((hi-lo)||1);
+ const span=hi-lo||1,raw=span/4,mag=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw);
+ let g='';for(let v=Math.ceil(lo/tk)*tk;v<=hi+1e-6;v+=tk)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(Math.abs(v)<1?'0':Math.round(v/1000)+'k')+'</text>';
+ const st=W<520?10:5;for(let i=st-1;i<n;i+=st)g+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+(a0+i+1)+'</text>';
+ const pts=cum.map((v,i)=>x(i)+','+y(v)).join(' ');
+ g+='<defs><clipPath id="up"><rect x="0" y="0" width="'+W+'" height="'+y(0)+'"/></clipPath><clipPath id="dn"><rect x="0" y="'+y(0)+'" width="'+W+'" height="'+(H-y(0))+'"/></clipPath></defs>';
+ const area='M'+x(0)+','+y(0)+' L'+pts.split(' ').join(' L')+' L'+x(n-1)+','+y(0)+'Z';
+ g+='<path d="'+area+'" fill="var(--good)" opacity=".18" clip-path="url(#up)"/><path d="'+area+'" fill="var(--acc)" opacity=".16" clip-path="url(#dn)"/>';
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--mut)" stroke-width="1.5"/>';
+ g+='<polyline id="curve" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" points="'+pts+'"/>';
+ const be=last.B.age;if(be){const i=be-a0-1;g+='<circle cx="'+x(i)+'" cy="'+y(0)+'" r="6" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/><text x="'+x(i)+'" y="'+(y(0)-12)+'" text-anchor="'+(i>n*0.75?'end':'middle')+'" style="fill:var(--ink);font-weight:700">paid back, age '+be+'</text>';}
+ const lv=cum[n-1];g+='<text x="'+(W-R-30)+'" y="'+Math.min(H-Bt-6,Math.max(T+12,y(lv)+(lv>=0?40:-12)))+'" text-anchor="end" style="fill:var(--ink);font-weight:700">'+chf(lv)+' at 65</text>';
+ s.innerHTML=g;}
+const ro=new ResizeObserver(draw);ro.observe($('figbox'));
+function cash(I){if(!(I.lv>=0&&I.lv<=10000)){$('cashv').textContent='—';$('cashbar').innerHTML='';$('cashleg').textContent='Living costs must be between CHF 0 and 10,000 per month.';return;}const lv=24*I.lv,fee=I.fee,t=lv+fee;$('cashv').textContent='CHF '+num(t);
+ $('cashbar').innerHTML='<i style="width:'+(t?100*lv/t:0)+'%;background:var(--acc)"></i><i style="width:'+(t?100*fee/t:0)+'%;background:var(--accd);opacity:.55"></i>';
+ $('cashleg').innerHTML='<span><span class="sw" style="background:var(--acc)"></span>Living costs <b>CHF '+num(I.lv)+' × 24 = '+num(lv)+'</b></span><span><span class="sw" style="background:var(--accd);opacity:.55"></span>Fees <b>CHF '+num(fee)+'</b></span>';}
+function fields(I,r){const rows=Object.keys(FN).map(f=>{const C=cellsFor(f,I.uni,I.sex);if(!C.c)return null;return {f,d:dnpv({cells:C.c,sex:C.sex,field:f,rate:I.rate/100,age:I.age,fee:I.fee},r),low:LOWREL(f,C),tog:I.sex!=='B'&&C.sex==='B',own:C.own};}).filter(Boolean).sort((a,b)=>b.d-a.d);
+ const mx=Math.max(...rows.map(z=>Math.abs(z.d)))||1,lo=Math.min(0,...rows.map(z=>z.d)),hi=Math.max(0,...rows.map(z=>z.d)),sp=(hi-lo)||1,zx=100*(-lo)/sp;
+ $('fields').innerHTML=rows.map(z=>{const a=100*(Math.min(0,z.d)-lo)/sp,w=100*Math.abs(z.d)/sp;return '<div class="frow'+(z.f===I.field?' me':'')+'"><span>'+FN[z.f]+(z.low?' !':'')+(z.tog?' (both sexes)':'')+(z.own?' (this university)':'')+(z.f===I.field?' (you)':'')+'</span><span class="track"><span class="zero" style="left:'+zx+'%"></span><i style="left:'+a+'%;width:'+w+'%;background:'+(z.d>0?'var(--good)':'var(--acc)')+';opacity:'+(z.f===I.field?1:.55)+'"></i></span><span class="v '+(z.d>0?'pos':'negv')+'">'+chf(z.d)+'</span></div>';}).join('');}
+function table(o,P2){const {w,s}=P2,idx=[0,1,2,4,6,11,16,21,26,31,w.length-1].filter((v,i,a)=>v<w.length&&a.indexOf(v)===i);
+ $('paths').innerHTML='<tr><th>Age at year end</th><th>Work now</th><th>Master first</th><th>Difference</th></tr>'+idx.map(i=>'<tr><td>'+(o.age+i+1)+'</td><td>'+num(w[i])+'</td><td>'+(i<2?'fees '+num(s[i]):num(s[i]))+'</td><td class="'+(s[i]-w[i]>0?'pos':'negv')+'">'+chf(s[i]-w[i])+'</td></tr>').join('');}
+function steps(L,I){const sx=L?L.C.sex:'B',q=L?curveOf(L.I.field,sx):curveOf('econ','B'),k=L?OCC[L.I.field]:'24',pk=-q.beta[1]/(2*q.beta[2]);let tay='';
+ if(L){const x=L.P2.s.map((v,i)=>v-L.P2.w[i]),r=L.r;let d0=0,d1=0,d2=0;x.forEach((v,i)=>{const t=i+1;d0+=v/(1+r)**t;d1+=-t*v/(1+r)**(t+1);d2+=t*(t+1)*v/(1+r)**(t+2);});const h=0.01,ex=x.reduce((a,v,i)=>a+v/(1+r+h)**(i+1),0),ap=d0+d1*h+d2*h*h/2;tay='ΔNPV′(r) = '+chf(d1)+' per unit of r, ΔNPV″(r) = '+chf(d2)+'. If r rises by 1 point: Taylor gives '+chf(ap)+', the exact value is '+chf(ex)+' (error '+num(Math.abs(ap-ex))+' CHF).';}
+ const c10=[74400,90000,85100,103000],b0=BASE.B.beta,g10=(c10[3]*Pq(33,b0)/Pq(30,b0)-c10[1]*Pq(33,b0)/Pq(28,b0))/12;
+ const S=[
+ ['Discount rate','Finance: Fisher equation','r = (1 + i) / (1 + π) − 1','i = '+(Y10*100).toFixed(3)+' % (SNB bond yield, nominal, '+RATE_DATE+'), π = '+(INFL*100).toFixed(1)+' % (FSO inflation) → r = '+(RNOW*100).toFixed(2)+' %. Salaries are real, so the rate must be real.'],
+ ['Years 1 to 5','Week 5: functions (exponential growth)','w(k) = w₁ · (w₅ / w₁)^((k−1)/4)','FSO medians 1 and 5 years after the degree; the salary grows by the same rate g = (w₅/w₁)^(1/4) − 1 each year.'+(L?' Your field, Bachelor: '+num(L.C.c[0])+' → '+num(L.C.c[1])+', g = '+((Math.pow(L.C.c[1]/L.C.c[0],0.25)-1)*100).toFixed(1)+' % per year.':'')],
+ ['After year 5','Weeks 2–4: matrices, inverse, least squares','β̂ = (XᵀX)⁻¹ Xᵀ y','Two regressions of ln(median wage) on [1, age, age², year]. (1) Swiss curve, '+SXN[sx]+', every age 22–64 in 2022 and 2024: '+q.base.n+' points (FSO T19), R² = '+q.base.r2.toFixed(3)+'. (2) Adjustment for '+OCCN[k]+': ln(its wage ÷ wage of all employees), '+q.tilt.n+' points (FSO T17). X has full column rank 4 (week 3), so XᵀX is invertible; Xβ̂ is the projection of y on the columns of X (week 4). Sum: b = '+q.beta[1].toFixed(5)+', c = '+q.beta[2].toFixed(7)+'.'],
+ ['Peak salary age','Weeks 6–7: derivative, concavity','d ln P / da = b + 2c·a = 0 ⇒ a* = −b / (2c)','Second derivative 2c '+(q.beta[2]<0?'< 0: ln P is concave (week 7), so a* is a maximum. ':'≥ 0: no maximum. ')+(pk<65&&q.beta[2]<0?'a* = '+pk.toFixed(1)+' years.':'a* = '+pk.toFixed(0)+' years, after 65: the salary still rises until retirement.')+' Check, all employees: a* = '+(-BASE.B.beta[1]/(2*BASE.B.beta[2])).toFixed(1)+' (every age, T19), '+(-OFITS.T.B.beta[1]/(2*OFITS.T.B.beta[2])).toFixed(1)+' (3 age groups, T17), '+(-FITS.B.beta[1]/(2*FITS.B.beta[2])).toFixed(1)+' (4 age groups, T9): the three FSO sources agree.'],
+ ['Value of the Master','Finance: net present value','ΔNPV = Σₜ (Sₜ − Wₜ) / (1 + r)ᵗ','Sₜ: Master path (years 1–2: − fees / 2), Wₜ: work path, t = 1 … '+(L?65-I.age:'T')+', each year counted at its end.'+(L?' Result: '+chf(L.d)+'.':'')],
+ ['Break-even rate r*','Week 5: continuity, intermediate value theorem','ΔNPV(r*) = 0','ΔNPV(r) is continuous on [−5 %, 30 %]. If it changes sign there, a root exists (IVT); bisection halves the interval 80 times. '+(L?(L.rs!=null?'r* = '+(L.rs*100).toFixed(2)+' %: above it, working now wins.':'No sign change between −5 % and 30 %, so there is no r*.'):'')],
+ ['Sensitivity to r','Week 6: Taylor expansion','ΔNPV(r+h) ≈ ΔNPV(r) + ΔNPV′(r)·h + ½·ΔNPV″(r)·h²',tay||'Second-order approximation of the value when r changes.'],
+ ['Check at 10 years','Week 10: confidence interval (FSO)','model gap inside the FSO 95 % interval?','All fields, Bachelor at 24, year 10: our model gives a Master gap of '+chf(g10)+' per month (yearly gap ÷ 12). The FSO measures +783 per month (95 % interval about 500 to 1,000, graph gr-d-15.10.04-2227-2500-06) for graduates who continued their studies, with age, sex, birthplace and field held equal.'],
+ ['Uncertainty of the result','Weeks 8–10: random variables, simulation','w̃ = w · (1 + CV · Z),  Z ~ N(0, 1)',(L&&L.U&&L.U.n?'Each of your four FSO salaries is drawn 2,000 times around its value, with its own CV, independently (our assumption). 95 % of the values lie between '+chf(L.U.lo)+' and '+chf(L.U.hi)+'; the Master is better in '+Math.round(L.U.p*100)+' % of the draws.':'Each FSO salary is drawn around its value with its own CV.')],
+ ['Reliability','Week 10: estimators','CV = standard error / estimate','The FSO gives a coefficient of variation for every median. Above 5 % the app shows a warning.'+(L&&L.C.vk?' Your four salaries: '+L.C.vk.map(v=>v.toFixed(1)+' %').join(', ')+'.':'')],
+ ['Part-time work','Statistics: ratio of medians','Wₜ(p) = Wₜ(100 %) · p · f(p)','f(p) = median wage at that work rate ÷ full-time median (FSO ESS 2024, T18).'+(I?' Now: p = '+(I.rate/100).toFixed(2)+', f(p) = '+ptf(I.sex||'B',I.rate/100).toFixed(3)+'.':'')]];
+ $('steps').innerHTML=S.map(z=>'<div class="step"><span class="tag">'+z[1]+'</span><h3>'+z[0]+'</h3><div class="eq">'+z[2]+'</div><p>'+z[3]+'</p></div>').join('');}
+function robust(I,r){if(!I||!I.field){$('robust').innerHTML='';$('robustnote').textContent='';return;}let same=0,n=0;
+ $('robust').innerHTML='<tr><th>Field</th><th>Occupation curve</th><th>Highest salary at</th><th>Value, occupation curve</th><th>Value, all employees</th><th>Same answer?</th></tr>'+Object.keys(FN).map(f=>{const C=cellsFor(f,I.uni,I.sex);if(!C.c)return '';const q=curveOf(f,C.sex),pk=-q.beta[1]/(2*q.beta[2]),o={cells:C.c,sex:C.sex,rate:I.rate/100,age:I.age,fee:I.fee},d1=dnpv(Object.assign({field:f},o),r),d2=dnpv(Object.assign({q:(BASE[C.sex]||BASE.B).beta},o),r),ok=(d1>0)===(d2>0);n++;if(ok)same++;return '<tr'+(f===I.field?' style="font-weight:700"':'')+'><td>'+FN[f]+'</td><td>ISCO '+OCC[f]+'</td><td>'+(pk<65&&q.beta[2]<0?'age '+pk.toFixed(0):'after 65')+'</td><td class="'+(d1>0?'pos':'negv')+'">'+chf(d1)+'</td><td class="'+(d2>0?'pos':'negv')+'">'+chf(d2)+'</td><td>'+(ok?'yes':'no')+'</td></tr>';}).join('');
+ const C0=cellsFor(I.field,I.uni,I.sex),c=C0.c.slice(),A=I.age;c[0]*=ageFac('B1',A+1);c[1]*=ageFac('B5',A+5);c[2]*=ageFac('M1',A+3);c[3]*=ageFac('M5',A+7);const da=dnpv({cells:c,sex:C0.sex,field:I.field,rate:I.rate/100,age:A,fee:I.fee},r);
+ $('robustnote').textContent='Same decision in '+same+' of '+n+' fields. The amount depends on the curve, the decision much less. Second test, your age: the FSO also gives starting salaries by age (TA3Z61-9, all fields mixed). Adjusting your four FSO salaries to your age gives '+chf(da)+' instead of '+chf(last.d)+'. We do not use it in the main result: the age groups are wide (5 years), mix all fields, and make the value jump from one age to the next. This test can change the answer: it raises the value for young graduates and lowers it for older ones. Third test, inflation: with an expected inflation of 0.5 % instead of 1.5 %, r = '+((((1+Y10)/1.005)-1)*100).toFixed(2)+' % and your value is '+chf(dnpv({cells:C0.c,sex:C0.sex,field:I.field,rate:I.rate/100,age:A,fee:I.fee},(1+Y10)/1.005-1))+'.';}
+function sources(){const U=UNIS[$('uni').value],S=[
+ ['Graduate salaries 1 and 5 years after the degree','FSO, graduate survey (EHA), file su-f-15.11.03.27, sheets TA3Z61-11 (field) and TA3Z61-13 (university × field), cohort 2020, work in Switzerland, median, full-time equivalent','https://www.bfs.admin.ch/asset/fr/36515424'],
+ ['Salary by age','FSO, Swiss Earnings Structure Survey, je-f-03.04.01.01.09, 2012–2024, median by age group','https://www.pxweb.bfs.admin.ch/pxweb/fr/px-x-0304010000_205/'],
+ ['Salary for every age','FSO, Swiss Earnings Structure Survey, T19, je-f-03.04.01.07.19, 2022 and 2024, median by single age and sex','https://www.bfs.admin.ch/bfs/fr/home/statistiques/travail-remuneration/salaires-revenus-cout-travail/niveau-salaires-suisse.html'],
+ ['Salary by age and occupation','FSO, Swiss Earnings Structure Survey, T17, je-e-03.04.01.02.47, 2012–2024, median by occupation group (CH-ISCO-19), age group and sex','https://statistik.admin.ch/en/asset/36355229'],
+ ['Part-time factors','FSO, ESS 2024, T18, je-e-03.04.01.01.18','https://dam-api.bfs.admin.ch/hub/api/dam/assets/36196129/master'],
+ ['Bond yield','SNB, Confederation bond yield (box “Rendement ob. CH”), '+RATE_DATE+' (screenshot saved)','https://www.snb.ch/fr/'],
+ ['Inflation','FSO, consumer price index, October 2026 (+1.5 %), cc-f-05.02.08','https://www.bfs.admin.ch/asset/de/cc-d-05.02.08'],
+ ['Master fees','Official fee page of each university and swissuniversities, 2026-27. Now: '+U.n,U.u],
+ ['Student living costs','Official budget page of each university. Now: '+U.lt,U.lu],
+ ['Retirement age 65','AVS 21 reform, reference age 65','https://www.bsv.admin.ch/'],
+ ['Selection check','Glauser, Zangger and Becker (2019), Social Inclusion 7(3), Tables 1–2, pp. 159–160','https://www.cogitatiopress.com/socialinclusion/article/view/2100']];
+ $('src').innerHTML=S.map(z=>'<tr><td>'+z[0]+'</td><td>'+z[1]+' · <a href="'+z[2]+'" target="_blank" rel="noopener">open</a></td></tr>').join('');}
+$('field').addEventListener('input',showSex);
+['field','sex','age','rate','r','fee','lv'].forEach(i=>$(i).addEventListener('input',()=>{$('exnote').textContent='Your answers. Saved in this browser only.';run();}));
+['uni','origin'].forEach(i=>$(i).addEventListener('input',()=>{setUni();sources();$('exnote').textContent='Your answers. Saved in this browser only.';run();}));
+function aiPrompt(){const I=read();if(!I.field){$('aiprompt').value='Choose your field first.';$('aiours').textContent='';return;}
+ const sx=hasSex(I.field)&&I.sex!=='B'?' Use the salaries of '+(I.sex==='F'?'women':'men')+'.':'';
+ $('aiprompt').value='I finish a Bachelor in '+FN[I.field]+' at a Swiss university at age '+I.age+'. Option A: I start working now, at '+I.rate+' %. Option B: I do a 2-year Master at '+UNIS[I.uni].n+' (fees CHF '+num(I.fee)+' in total, no salary for 2 years), then I work at '+I.rate+' %. In both options I work until 65.'+sx+' Using official Swiss data (FSO graduate survey: median salaries 1 and 5 years after the degree), estimate the net present value of option B minus option A, in CHF of today, with a real discount rate of '+I.r.toFixed(3)+' %. Living costs are the same in both options, so leave them out. Give: (1) the value, (2) the age at which the Master is paid back, (3) the discount rate at which both options are equal. Show your data sources and assumptions.';
+ $('aiours').textContent=last?'This tool gives: '+chf(last.d)+', paid back '+(last.B.age?'at age '+last.B.age:'never')+', break-even rate '+(last.rs!=null?(last.rs*100).toFixed(2)+' %':'none')+'.':'';}
+$('aibox').addEventListener('toggle',aiPrompt);
+document.querySelectorAll('#form select,#form input').forEach(el=>el.addEventListener('input',()=>{if($('aibox').open)setTimeout(aiPrompt,0);}));
+$('aicopy').addEventListener('click',async()=>{aiPrompt();const ta=$('aiprompt');try{await navigator.clipboard.writeText(ta.value);$('aicopied').textContent='Copied.';}catch(e){ta.focus();ta.select();try{document.execCommand('copy');$('aicopied').textContent='Copied.';}catch(e2){$('aicopied').textContent='Select the text and copy it by hand.';}}});
+$('rnow').addEventListener('click',()=>{$('r').value=DEF.r;run();});
+$('reset').addEventListener('click',()=>{try{localStorage.removeItem('cc-answers');}catch(e){}load(Object.assign({},DEF,{field:''}));sources();$('exnote').textContent='Fill in your answers.';run();$('field').focus();});
+$('copy').addEventListener('click',async()=>{if(!last){$('copied').textContent='Choose your field first.';return;}const L=last,t='Career Capital: '+FN[L.I.field]+' ('+SXN[L.C.sex]+'), Master at '+UNIS[L.I.uni].n+', Bachelor at '+L.I.age+', work rate '+L.I.rate+' %, r = '+L.I.r.toFixed(2)+' %.\nValue of the Master vs working now: '+chf(L.d)+'. Paid back at '+(L.B.age?'age '+L.B.age:'never')+'. Break-even rate r* = '+(L.rs!=null?(L.rs*100).toFixed(2)+' %':'none')+'.\nMoney to finance during the Master: CHF '+num(24*L.I.lv+L.I.fee)+'.';
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied.';}catch(e){$('copied').textContent=t;}});
+let DL=null;(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads');}catch(e){}})();
+const A=v=>(v<0?'-':'+')+'CHF '+num(Math.abs(v)),N=v=>'CHF '+num(v);
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();};
+function buildPdf(){const L=last,I=L.I,{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),G=[123,30,43],INK=[43,29,26],MUT=[111,97,88],BEI=[244,237,227],GR=[47,107,79];
+ const W=210,M=16;let y=0;const tx=(s,x,yy,o)=>doc.text(s,x,yy,o||{});
+ doc.setFillColor(...G);doc.rect(0,0,W,34,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(22);tx('Career Capital',M,16);
+ doc.setFont('helvetica','normal');doc.setFontSize(10.5);tx('Work after the Bachelor, or a two-year Master first? Your personal result.',M,24);tx('Created '+today(),W-M,16,{align:'right'});
+ y=44;doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(12);tx('Your answers',M,y);y+=6;doc.setFont('helvetica','normal');doc.setFontSize(10);
+ const prof=[['Field',FN[I.field]],['Salaries for',SXN[L.C.sex]],['University',UNIS[I.uni].n],['Maturité',I.origin==='ch'?'in Switzerland (Swiss fee)':'abroad (foreign fee)'],['Age at end of Bachelor',I.age+' years'],['Work rate',I.rate+' %'],['Master fees, 4 semesters',N(I.fee)],['Living costs per month',N(I.lv)],['Real discount rate r',I.r.toFixed(2)+' %']];
+ prof.forEach((p,i)=>{const cx=M+(i%2)*90,cy=y+Math.floor(i/2)*5.2;doc.setTextColor(...MUT);tx(p[0],cx,cy);doc.setTextColor(...INK);tx(p[1],cx+42,cy);});y+=Math.ceil(prof.length/2)*5.2+2;
+ doc.setFillColor(...BEI);doc.roundedRect(M,y,W-2*M,36,3,3,'F');doc.setTextColor(...MUT);doc.setFontSize(9);tx('Value of the Master minus value of working now,',M+6,y+8);tx('in CHF of today',M+6,y+12);
+ doc.setFont('helvetica','bold');doc.setFontSize(24);doc.setTextColor(...(L.d>0?GR:G));tx(A(L.d),M+6,y+23);doc.setFontSize(11.5);doc.setTextColor(...INK);tx(L.d>0?'The Master pays off for you.':'Working now is worth more for you.',M+6,y+31);
+ const k=[['Paid back by',L.B.age?'age '+L.B.age:'never'],['Break-even rate r*',L.rs!=null?(L.rs*100).toFixed(2)+' %':'none'],['Cost of the 2 study years',N(L.cost)],['Money to finance',N(24*I.lv+I.fee)]];
+ k.forEach((z,i)=>{const cx=M+96+(i%2)*44,cy=y+10+Math.floor(i/2)*13;doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...MUT);tx(z[0],cx,cy);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(...INK);tx(z[1],cx,cy+5.5);});y+=40;
+ doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);tx('Your running total: discounted gain of the Master, year by year',M,y);y+=4;
+ const cum=L.B.cum,n=cum.length,cx0=M+14,cw=W-2*M-16,ch=34,cy0=y+3,lo=Math.min(0,...cum),hi=Math.max(0,...cum),X=i=>cx0+cw*i/(n-1),Y=v=>cy0+ch*(hi-v)/((hi-lo)||1);
+ doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);doc.setDrawColor(221,208,191);doc.setLineWidth(.2);
+ const span=hi-lo||1,raw=span/4,mag=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw);
+ for(let v=Math.ceil(lo/tk)*tk;v<=hi+1e-6;v+=tk){doc.line(cx0,Y(v),cx0+cw,Y(v));tx(Math.abs(v)<1?'0':Math.round(v/1000)+'k',cx0-2,Y(v)+1,{align:'right'});}
+ for(let i=4;i<n;i+=5)tx(String(I.age+i+1),X(i),cy0+ch+5,{align:'center'});
+ doc.setDrawColor(...MUT);doc.setLineWidth(.4);doc.line(cx0,Y(0),cx0+cw,Y(0));doc.setDrawColor(...G);doc.setLineWidth(.9);for(let i=1;i<n;i++)doc.line(X(i-1),Y(cum[i-1]),X(i),Y(cum[i]));
+ if(L.B.age){const i=L.B.age-I.age-1;doc.setFillColor(...G);doc.circle(X(i),Y(0),1.3,'F');doc.setTextColor(...INK);doc.setFont('helvetica','bold');tx('paid back at age '+L.B.age,X(i),Y(0)-3,{align:'center'});}
+ y=cy0+ch+12;
+ doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);tx('Your two salary paths (gross CHF / year)',M,y);tx('Same answers, other fields',M+100,y);y+=6;doc.setFontSize(9);
+ const {w,s}=L.P2,idx=[0,1,2,4,6,11,16,21,26,31,w.length-1].filter((v,i,a)=>v<w.length&&a.indexOf(v)===i);
+ doc.setTextColor(...MUT);tx('Age',M,y);tx('Work now',M+40,y,{align:'right'});tx('Master first',M+66,y,{align:'right'});tx('Difference',M+92,y,{align:'right'});doc.setFont('helvetica','normal');
+ idx.forEach((i,j)=>{const yy=y+4.6+j*4.6;doc.setTextColor(...INK);tx(String(I.age+i),M,yy);tx(num(w[i]),M+40,yy,{align:'right'});tx(i<2?'fees '+num(s[i]):num(s[i]),M+66,yy,{align:'right'});doc.setTextColor(...(s[i]-w[i]>0?GR:G));tx(A(s[i]-w[i]),M+92,yy,{align:'right'});});
+ const rows=Object.keys(FN).map(f=>{const C=cellsFor(f,I.uni,I.sex);return C.c?{f,d:dnpv({cells:C.c,sex:C.sex,field:f,rate:I.rate/100,age:I.age,fee:I.fee},L.r),low:LOWREL(f,C),tog:I.sex!=='B'&&C.sex==='B',own:C.own}:null;}).filter(Boolean).sort((a,b)=>b.d-a.d);
+ rows.forEach((z,j)=>{const yy=y+4.6+j*5.4;doc.setFont('helvetica',z.f===I.field?'bold':'normal');doc.setTextColor(...INK);tx(FN[z.f]+(z.low?' (!)':'')+(z.tog?' (both sexes)':'')+(z.own?' (this univ.)':'')+(z.f===I.field?' - you':''),M+100,yy);doc.setTextColor(...(z.d>0?GR:G));tx(A(z.d),W-M,yy,{align:'right'});});
+ doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...MUT);tx(doc.splitTextToSize('(!) low reliability: few Bachelor-only workers, or a Master is required for the job.',W-2*M-100),M+100,y+5+rows.length*5.4);
+ y+=5+idx.length*4.6+6;
+ doc.setFontSize(8.5);const notes=['How it is computed: years 1-5 from FSO medians 1 and 5 years after the degree (geometric interpolation); after year 5, the Swiss age curve from every age (FSO T19, least squares) adjusted for '+OCCN[OCC[I.field]]+' (FSO T17), '+SXN[L.C.sex]+'; value = sum of (Master path - work path) / (1 + r)^t until age 65; real rate by Fisher: (1 + '+(Y10*100).toFixed(3)+' %) / (1 + '+(INFL*100).toFixed(1)+' %) - 1.',
+ 'Money to finance (not in the value above, because you pay rent and food in both paths): living costs '+N(I.lv)+' x 24 + fees '+N(I.fee)+' = '+N(24*I.lv+I.fee)+'.',
+ 'Not included: who chooses a Master (selection), taxes, a longer Master or a student job, unemployment and career breaks. Read the result as a well-founded estimate, not a promise.',
+ 'Sources: FSO graduate survey (EHA) su-f-15.11.03.27, sheets TA3Z61-11 and TA3Z61-13, cohort 2020; FSO ESS je-f-03.04.01.01.09 and T18; SNB 10-year bond yield, '+RATE_DATE+'; FSO CPI, October 2026; official university fee and budget pages 2026-27; Glauser, Zangger and Becker (2019).'];
+ const foot=()=>{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.line(M,284,W-M,284);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);tx('Career Capital · Financial Tool Project, Mathematics for Economics and Finance, HEC Lausanne, 2026 · Not financial advice.',M,289);};
+ notes.forEach(q=>{doc.setFontSize(8);const ls=doc.splitTextToSize(q,W-2*M);if(y+ls.length*3.5>281){foot();doc.addPage();y=20;}doc.setTextColor(...INK);tx(ls,M,y);y+=ls.length*3.5+1.4;});
+ foot();
+ return doc;}
+$('pdf').addEventListener('click',async()=>{if(!last){$('copied').textContent='Choose your field first.';return;}if(!window.jspdf){$('copied').textContent='The PDF tool did not load. Check your connection and try again.';return;}
+ let doc;try{doc=buildPdf();}catch(e){$('copied').textContent='Could not create the PDF.';return;}
+ const fname='Career-Capital-'+FN[last.I.field].split(' ')[0]+'-'+today().replace(/\./g,'-')+'.pdf';
+ if(!DL){try{doc.save(fname);$('copied').textContent='PDF saved.';}catch(e){$('copied').textContent='Could not save the PDF in this browser.';}return;}
+ try{await DL.save({filename:fname,data:doc.output('blob')});$('copied').textContent='PDF saved.';}catch(e){$('copied').textContent=e&&e.code==='declined'?'Not saved.':e&&e.code==='host_unavailable'?'This app cannot save files. Open the page in a browser or on a computer.':'Could not save the PDF here.';}});
+$('form').addEventListener('submit',e=>e.preventDefault());
+let saved=null;try{saved=JSON.parse(localStorage.getItem('cc-answers')||'null');}catch(e){}
+if(saved&&UNIS[saved.uni]){if(saved.rd!==RATE_DATE)saved.r=DEF.r;load(saved);$('exnote').textContent='Your last answers. Saved in this browser only.';}else load(DEF);
+sources();run();
+})();
+</script>
+</body>
+</html>

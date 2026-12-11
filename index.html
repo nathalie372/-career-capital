@@ -193,7 +193,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 0}
       <select id="field">
         <option value="" disabled>Choose…</option>
         <optgroup label="Compared by the tool"><option value="econ">Economics</option><option value="hum">Humanities and social sciences</option></optgroup>
-        <optgroup label="Not compared: a Master is usually needed"><option value="sci">Exact and natural sciences</option><option value="tech">Technical sciences</option><option value="law">Law</option><option value="med">Medicine and pharmacy</option><option value="inter">Interdisciplinary and other</option></optgroup>
+        <optgroup label="Other fields — not included in this comparison"><option value="sci">Exact and natural sciences</option><option value="tech">Technical sciences</option><option value="law">Law</option><option value="med">Medicine and pharmacy</option><option value="inter">Interdisciplinary and other</option></optgroup>
       </select></div>
     <div class="fld"><label for="uni"><span class="qn">2</span> University</label><select id="uni"></select></div>
     <div class="fld"><label for="rate"><span class="qn">3</span> Semester tuition</label><select id="rate"><option value="" disabled>Choose…</option><option value="std">Standard rate</option><option value="high">Higher international rate</option></select></div>
@@ -219,7 +219,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 0}
   <div class="card" id="emptybox"><div class="empty">
     <h2>Your result will appear here</h2>
     <p>Answer the 5 questions above. It takes less than one minute.</p>
-    <ul><li>A clear answer: <b>yes</b> or <b>no</b> to the Master</li><li>How much money you win or lose, in today's francs</li><li>When you get your money back, in three possible futures</li></ul>
+    <ul><li>A clear answer: <b>yes</b> or <b>no</b> to the Master</li><li>How much money you win or lose, in CHF in 2025 prices</li><li>When you get your money back, in three possible futures</li></ul>
   </div></div>
   <div class="card" id="resbox">
     <p class="eyebrow">Your result · Bachelor vs Master</p>
@@ -316,7 +316,7 @@ var NOTCOMP = {
   tech:  ['Technical sciences', 'about 96 %', 'Engineering and IT careers expect a Master; almost nobody stops after the Bachelor.'],
   law:   ['Law', 'about 97 %', 'A Master in law is needed for the bar exam and for most legal careers.'],
   med:   ['Medicine and pharmacy', 'about 99 %', 'A Master is needed for the federal diploma to practise.'],
-  inter: ['Interdisciplinary and other', 'about 79 %', 'This group mixes very different programmes and its FSO values are less precise (CV up to 8.5 %).']
+  inter: ['Interdisciplinary and other', 'about 79 %', 'This group was excluded because it mixes very different programmes, so its data are heterogeneous, and its FSO values are less reliable (CV up to 8.5 %).']
 };
 
 /* swissuniversities, tuition fees at universities 2026/27 (CHF per semester).
@@ -455,8 +455,8 @@ function run(){
   if(nc||!ok){
     last=null;document.body.className='nc';
     $('dnpv').textContent='–';$('dnpv').className='big';$('verdict').className='verdict';
-    $('answer').textContent=nc?'Not computed for '+nc[0]+': a Master is usually needed.':'Please correct the input marked in red.';
-    $('sub').textContent=nc?nc[2]+' In this field, '+nc[1]+' of Bachelor graduates start a Master within two years (Avenir Suisse 2024, FSO data). Working with only a Bachelor is not a realistic alternative, so the tool compares Economics and Humanities only.':'';
+    $('answer').textContent=nc?nc[0]+': other field, not included in this comparison.':'Please correct the input marked in red.';
+    $('sub').textContent=nc?(st.field==='inter'?nc[2]+' The tool compares Economics and Humanities only.':nc[2]+' In this field, '+nc[1]+' of Bachelor graduates start a Master within two years (Avenir Suisse 2024, FSO data). Working with only a Bachelor is not a realistic alternative, so the tool compares Economics and Humanities only.'):'';
     ['kpis','taylor','taylorread','scen','robust','chart','legend','sens','sensnote','paths','verdict','range','balance','salchart','sensbars','dnpvcap'].forEach(function(id){$(id).innerHTML='';});
     $('charttitle').textContent='When do you get your money back?';
     valid();sources();return;
@@ -468,14 +468,14 @@ function run(){
   var dmin=Math.min.apply(null,sc.map(function(s){return s.m.d;})),dmax=Math.max.apply(null,sc.map(function(s){return s.m.d;}));
   last.sc=sc;last.npos=npos;
   $('dnpv').textContent='CHF '+num(Math.abs(m.d))+(pos?' more':' less');$('dnpv').className='big '+(pos?'pos':'neg');
-  $('dnpvcap').textContent=(pos?'This is how much more money':'This is how much less money')+' you have in total with the Master, over the next '+st.T+' years (in today\'s francs).';
+  $('dnpvcap').textContent=(pos?'This is how much more money':'This is how much less money')+' you have in total with the Master, over the next '+st.T+' years (CHF in 2025 prices).';
   $('answer').textContent=npos===3?'Yes, the Master is worth it for you.':npos===0?'No, starting to work now is better for you.':'It is a close call: it depends on how salaries grow in the future.';
   $('sub').textContent='Technical summary: ΔNPV '+chf(m.d)+' with normal growth (+0.5 % per year after year 5); range '+chf(dmin)+' to '+chf(dmax)+'. '+FIELDS[st.field].name+', '+UNIS[st.uni].n+', '+(st.rate==='high'?'higher':'standard')+' semester rate, one-time fee '+(st.once==='yes'?'applicable':'not applicable')+', '+st.S+' semesters, rate '+pct(st.r/100)+', '+st.T+' years.';
   $('kpis').innerHTML=[
     ['Paid back after',payTxt(m.pay),ageTxt(m.pay)],
     [m.q>1?'Extra Master salary needed to break even':'Safety margin on the Master salary',(m.q>1?'+':'−')+(Math.abs(m.q-1)*100).toFixed(1)+' %',m.q>1?'Master salaries would need to be '+((m.q-1)*100).toFixed(1)+' % higher for the Master to pay off':'Master salaries could be '+((1-m.q)*100).toFixed(1)+' % lower and the Master still pays off'],
-    ['Cost of fees (today)','CHF '+num(m.PVF),'present value'],
-    ['Salary lost while studying','CHF '+num(m.rows.slice(1,st.S+1).reduce(function(s,x){return s+x.EB*x.df;},0)),'present value']
+    ['Cost of fees','CHF '+num(m.PVF),'present value, CHF in 2025 prices'],
+    ['Salary lost while studying','CHF '+num(m.rows.slice(1,st.S+1).reduce(function(s,x){return s+x.EB*x.df;},0)),'present value, CHF in 2025 prices']
   ].map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><i>'+k[2]+'</i></div>';}).join('');
   $('scen').innerHTML=sc.map(function(s){return '<div class="sc '+(s.m.d>=0?'good':'bad')+(s.g==='base'?' sel':'')+'"><span>'+SCN[s.g]+' ('+GT[s.g]+' per year)</span><b>'+(s.m.d>=0?'Master worth it':'Work now is better')+'</b><span>CHF '+num(Math.abs(s.m.d))+(s.m.d>=0?' more':' less')+'</span></div>';}).join('');
   var same=npos===3||npos===0;
@@ -675,7 +675,7 @@ function sources(){
   '<li><b>CPI</b>: FSO consumer price index, file cc-f-05.02.08 (Index_y L116 = 107.4, Index_m L1274 = 108.7).</li>'+
   '<li><b>Growth +0.5 %</b>: FSO real wage index, Labour Market Indicators 2021 (TA 1) and Wage evolution 2025 (real index 99.2, base 2020 = 100); CAGR 2005–2025 = 0.53 %.</li>'+
   '<li><b>Discount rate</b>: OECD, Education at a Glance 2025, Box A4.1 (2 %; tests at 3.75 % and 8 %). The four shortcuts (0 %, 2 %, 3.75 %, 8 %) are sensitivity scenarios, not forecasts.</li>'+
-  '<li><b>Fields not computed</b>: Avenir Suisse (2024), Le bachelor, un diplôme sous-estimé, Figure 2; SCCRE, Swiss Education Report 2026, Figure 227.</li>'+
+  '<li><b>Other fields, not included in this comparison</b>: Avenir Suisse (2024), Le bachelor, un diplôme sous-estimé, Figure 2; SCCRE, Swiss Education Report 2026, Figure 227.</li>'+
   '<li><b>Master length</b>: UNIL HEC (MSc Economics, 120 ECTS, 4 semesters); University of St. Gallen (MEcon, 90 ECTS, 3 semesters).</li></ul>';
 }
 
@@ -713,8 +713,8 @@ $('go').addEventListener('click',function(){run();$('results').scrollIntoView({b
 $('reset').addEventListener('click',function(){st=JSON.parse(JSON.stringify(DEF));setForm();run();$('msg').textContent='All answers cleared.';});
 function resultText(){
   if(!last&&!NOTCOMP[st.field])return 'Answer the 5 questions first.';
-  if(!last)return 'Career Capital: no result (field not computed or invalid input).';
-  return 'Career Capital – '+FIELDS[st.field].name+', '+UNIS[st.uni].n+', '+(st.rate==='high'?'higher':'standard')+' semester rate, one-time fee '+(st.once==='yes'?'applicable':'not applicable')+', '+st.S+' semesters, rate '+pct(st.r/100)+', '+st.T+' years: ΔNPV '+chf(last.d)+' in the base future (CHF of 2025); low / base / high growth: '+last.sc.map(function(s){return chf(s.m.d);}).join(' / ')+'. '+$('answer').textContent;
+  if(!last)return 'Career Capital: no result (field not included in this comparison, or invalid input).';
+  return 'Career Capital – '+FIELDS[st.field].name+', '+UNIS[st.uni].n+', '+(st.rate==='high'?'higher':'standard')+' semester rate, one-time fee '+(st.once==='yes'?'applicable':'not applicable')+', '+st.S+' semesters, rate '+pct(st.r/100)+', '+st.T+' years: ΔNPV '+chf(last.d)+' in the base future (CHF in 2025 prices); low / base / high growth: '+last.sc.map(function(s){return chf(s.m.d);}).join(' / ')+'. '+$('answer').textContent;
 }
 $('copy').addEventListener('click',function(){
   if(!last&&!NOTCOMP[st.field]){$('msg').textContent='Answer the 5 questions first.';return;}
@@ -724,87 +724,88 @@ $('copy').addEventListener('click',function(){
 });
 function asc(t){return String(t).replace(/Δ/g,'Delta ').replace(/[−–]/g,'-').replace(/[’]/g,"'").replace(/[✓✗≈▲▼…]/g,'').replace(/[^\x20-\x7E\xA0-\xFF]/g,'');}
 function buildPdf(){
-  var J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'}),PW=210,M=16,CW=PW-2*M,y=0;
-  var RED=[123,30,43],GRN=[47,107,79],AMB=[176,112,20],INK=[40,30,28],MUT=[110,100,95],LIN=[225,215,205],BG=[248,243,236];
+  /* PDF in the website's design: light grey page, white rounded cards, Swiss red accents, Inter-like sans serif */
+  var J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'}),PW=210,PH=297,M=12,CW=PW-2*M,y=0;
+  var BGC=[243,245,248],PAN=[255,255,255],SOFT=[241,243,247],INK=[29,36,51],MUT=[95,107,125],LIN=[227,231,238],ACC=[213,43,30],GOOD=[31,138,91],GOODBG=[227,244,234],BADBG=[253,234,234],WARN=[107,77,0],WARNBG=[255,244,220];
   var COL={low:[201,138,27],base:[123,30,43],high:[63,111,143]};
   function tc(c){doc.setTextColor(c[0],c[1],c[2]);}function fc(c){doc.setFillColor(c[0],c[1],c[2]);}function dc(c){doc.setDrawColor(c[0],c[1],c[2]);}
   function T(t,x,yy,o){doc.text(asc(t),x,yy,o||{});}
   function F(st2,sz,c){doc.setFont('helvetica',st2);doc.setFontSize(sz);tc(c||INK);}
-  function h2(t){F('bold',12,RED);T(t,M,y);dc(LIN);doc.setLineWidth(0.3);doc.line(M,y+2,PW-M,y+2);y+=8;}
-  /* header band */
-  fc(RED);doc.rect(0,0,PW,26,'F');
-  F('bold',22,[255,255,255]);T('Career Capital',M,14);
-  F('normal',10,[245,225,228]);T('Should I do a Master or start working? Result of our calculator',M,21);
+  function card(x,yy,w,h){fc(PAN);dc(LIN);doc.setLineWidth(0.3);doc.roundedRect(x,yy,w,h,3.5,3.5,'FD');}
+  function kick(t,x,yy,c){F('bold',7,c||MUT);doc.setCharSpace(0.35);T(t.toUpperCase(),x,yy);doc.setCharSpace(0);}
+  function flag(x,yy,sz){fc(ACC);doc.roundedRect(x,yy,sz,sz,sz*0.22,sz*0.22,'F');fc(PAN);var a=sz*0.19,l=sz*0.6;doc.rect(x+(sz-a)/2,yy+(sz-l)/2,a,l,'F');doc.rect(x+(sz-l)/2,yy+(sz-a)/2,l,a,'F');}
+  function bg(){fc(BGC);doc.rect(0,0,PW,PH,'F');}
+  function footer(n){dc(LIN);doc.setLineWidth(0.3);doc.line(M,PH-11,PW-M,PH-11);F('normal',7,MUT);T('Career Capital · '+location.href.split('?')[0],M,PH-6.5);T('Page '+n,PW-M,PH-6.5,{align:'right'});}
+  bg();
+  /* header: white bar like the site's navigation */
+  fc(PAN);doc.rect(0,0,PW,20,'F');dc(LIN);doc.setLineWidth(0.3);doc.line(0,20,PW,20);
+  flag(M,5,10);F('bold',14);T('Career Capital',M+13,10.2);F('normal',8,MUT);T('Swiss Bachelor Edition',M+13,14.6);
   var d=new Date(),ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
-  T(ds,PW-M,14,{align:'right'});
-  y=36;
-  if(!last){F('normal',12);T('No result: field not computed or invalid input.',M,y);return doc;}
+  F('bold',8.5);T('Your result',PW-M,10.2,{align:'right'});F('normal',8,MUT);T(ds,PW-M,14.6,{align:'right'});
+  y=27;
+  kick('HEC Lausanne · Mathematics for Economics and Finance · 2026',M,y);y+=6;
+  F('bold',17);T('Should I do a Master or start working?',M,y);y+=6;
+  if(!last){card(M,y,CW,22);F('normal',10);T('No result: field not included in this comparison, or invalid input.',M+6,y+12);footer(1);return doc;}
   var m=last,sc=m.sc,np=m.npos,pos=m.d>=0;
-  /* situation */
-  h2('1. Your situation');
-  var info=[['Field',FIELDS[st.field].name],['University',UNIS[st.uni].n],['Semester rate',st.rate==='high'?'Higher international':'Standard'],['One-time fee',st.once==='yes'?'Applicable (CHF '+UNIS[st.uni].one+')':'Not applicable'],['Master length',st.S+' semesters ('+(st.S/2)+' years)'],['Age at end of Bachelor',st.age+' years'],['Discount rate / horizon',pct(st.r/100)+' real per year / '+st.T+' years']];
-  info.forEach(function(r,i){var cx=M+(i%2)*(CW/2),cy=y+Math.floor(i/2)*6.5;F('normal',9,MUT);T(r[0],cx,cy);F('bold',10);T(r[1],cx+40,cy);});
-  y+=Math.ceil(info.length/2)*6.5+4;
-  /* answer box */
-  h2('2. The answer');
-  var vc=np===3?GRN:np===0?RED:AMB;
-  fc(BG);doc.roundedRect(M,y-2,CW,30,3,3,'F');
-  fc(vc);doc.roundedRect(M+4,y+2,70,10,2,2,'F');
-  F('bold',11,[255,255,255]);T(np===3?'YES, DO THE MASTER':np===0?'NO, START WORKING':'CLOSE CALL',M+39,y+8.6,{align:'center'});
-  F('bold',22,pos?GRN:RED);T('CHF '+num(Math.abs(m.d))+(pos?' more':' less'),M+4,y+23);
-  F('normal',9,MUT);
-  doc.text(doc.splitTextToSize(asc('Money you have in total with the Master compared with working now, over '+st.T+' years, in francs of today (normal salary growth). '+$('answer').textContent),CW-92),M+88,y+5);
-  y+=34;
-  /* scenario cards */
+  /* 1. situation */
+  var h1=31;card(M,y,CW,h1);F('bold',10.5);T('Your situation',M+6,y+8);
+  var info=[['Field of study',FIELDS[st.field].name],['University',UNIS[st.uni].n],['Semester tuition',st.rate==='high'?'Higher international rate':'Standard rate'],['One-time fee',st.once==='yes'?'Applicable (CHF '+UNIS[st.uni].one+')':'Not applicable'],['Master duration',st.S+' sem. ('+(st.S/2)+' years)'],['Age at end of Bachelor',st.age+' years'],['Discount rate (real)',pct(st.r/100)+' per year'],['Evaluation horizon',st.T+' years']];
+  var cw4=(CW-12)/4;
+  info.forEach(function(r,i){var cx=M+6+(i%4)*cw4,cy=y+15+Math.floor(i/4)*9;F('normal',7,MUT);T(r[0],cx,cy);var vv=asc(r[1]);F('bold',9);if(doc.getTextWidth(vv)>cw4-3)F('bold',7.5);T(vv,cx,cy+4);});
+  y+=h1+5;
+  /* 2. result card */
+  var h2c=61;card(M,y,CW,h2c);
+  var LW=CW*0.52;
+  kick('Your result · Bachelor vs Master',M+6,y+8);
+  var pill=np===3?'YES, DO THE MASTER':np===0?'NO, START WORKING':'CLOSE CALL',pc=np===3?GOOD:np===0?ACC:WARN,pb=np===3?GOODBG:np===0?BADBG:WARNBG;
+  F('bold',8,pc);var pw=doc.getTextWidth(asc(pill))+8;fc(pb);doc.roundedRect(M+6,y+11,pw,6.5,3.2,3.2,'F');T(pill,M+10,y+15.5);
+  var al=doc.splitTextToSize(asc($('answer').textContent),LW-10);F('bold',al.length>1?8.5:10);al=doc.splitTextToSize(asc($('answer').textContent),LW-10).slice(0,2);doc.text(al,M+6,y+24.5,{lineHeightFactor:1.15});var dy=al.length>1?3.5:0;
+  F('bold',25,pos?GOOD:ACC);T('CHF '+num(Math.abs(m.d))+(pos?' more':' less'),M+6,y+37+dy);
+  F('normal',8,MUT);doc.text(doc.splitTextToSize(asc((pos?'This is how much more money':'This is how much less money')+' you have in total with the Master, over the next '+st.T+' years (CHF in 2025 prices, normal salary growth).'),LW-10),M+6,y+44+dy);
+  var lost=m.rows.slice(1,st.S+1).reduce(function(s2,x){return s2+x.EB*x.df;},0);
+  var kp=[['Paid back after',payTxt(m.pay),''],[m.q>1?'Extra Master salary needed':'Safety margin on the Master salary',(m.q>1?'+':'-')+(Math.abs(m.q-1)*100).toFixed(1)+' %',m.q>1?'Master salaries must be '+((m.q-1)*100).toFixed(1)+' % higher':'Master salaries could be '+((1-m.q)*100).toFixed(1)+' % lower'],['Cost of fees','CHF '+num(m.PVF),'present value, CHF in 2025 prices'],['Salary lost while studying','CHF '+num(lost),'present value, CHF in 2025 prices']];
+  var tx0=M+LW,tw=(CW-LW-10)/2,th=(h2c-14)/2;
+  kp.forEach(function(r,i){var x=tx0+(i%2)*(tw+4),yy=y+6+Math.floor(i/2)*(th+2);fc(SOFT);doc.roundedRect(x,yy,tw,th,2.5,2.5,'F');F('normal',7,MUT);T(doc.splitTextToSize(asc(r[0]),tw-6)[0],x+3,yy+5.5);F('bold',doc.getStringUnitWidth(asc(r[1]))*11/doc.internal.scaleFactor>tw-6?9:11);T(asc(r[1]),x+3,yy+12);F('normal',6.5,MUT);doc.text(doc.splitTextToSize(asc(r[2]),tw-6).slice(0,2),x+3,yy+16.5);});
+  y+=h2c+5;
+  /* 3. three futures */
+  F('bold',10.5);T('Three possible futures for salaries after year 5',M,y+3);y+=6;
   var cwid=(CW-8)/3;
   sc.forEach(function(s,i){var cx=M+i*(cwid+4),g=s.m.d>=0;
-    dc(COL[s.g]);doc.setLineWidth(0.8);fc([255,255,255]);doc.roundedRect(cx,y,cwid,24,2,2,'FD');
-    F('bold',9,COL[s.g]);T(SCN[s.g],cx+3,y+5.5);
-    F('normal',8,MUT);T('('+GT[s.g]+' per year after year 5)',cx+3,y+10);
-    F('bold',12,g?GRN:RED);T('CHF '+num(Math.abs(s.m.d))+(g?' more':' less'),cx+3,y+16.5);
-    F('normal',8,INK);T(s.m.pay===null?'Not paid back by age '+(st.age+st.T):'Paid back at age '+(+(st.age+s.m.pay).toFixed(1)),cx+3,y+21.5);
+    fc(PAN);dc(COL[s.g]);doc.setLineWidth(0.6);doc.roundedRect(cx,y,cwid,20,3,3,'FD');
+    fc(COL[s.g]);doc.roundedRect(cx+4,y+4.2,5,1.4,0.7,0.7,'F');
+    F('bold',8,INK);T(SCN[s.g],cx+11,y+5.8);F('normal',6.8,MUT);T('('+GT[s.g]+' per year after year 5)',cx+11,y+9.3);
+    F('bold',11,g?GOOD:ACC);T('CHF '+num(Math.abs(s.m.d))+(g?' more':' less'),cx+4,y+15);
+    F('normal',7,MUT);T(s.m.pay===null?'Not paid back by age '+(st.age+st.T):'Paid back at age '+(+(st.age+s.m.pay).toFixed(1)),cx+4,y+18.6);
   });
-  y+=34;
-  /* break-even chart */
-  h2('3. When do you get your money back?');
-  var cx0=M+16,cx1=PW-M-2,cy0=y,ch=62,cy1=cy0+ch;
+  y+=25;
+  /* 4. chart card */
+  var hc=68;card(M,y,CW,hc);
+  F('bold',10.5);T('When do you get your money back?',M+6,y+8);
+  F('normal',7.5,MUT);T('Running total of the discounted differences, by age (CHF in 2025 prices)',M+6,y+12.5);
+  var cx0=M+22,cx1=PW-M-8,cy0=y+18,cy1=y+hc-14;
   var all=[0];sc.forEach(function(s){s.m.rows.forEach(function(r){all.push(r.D);});});
   var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
   var X=function(t){return cx0+(cx1-cx0)*t/st.T;},Y=function(v){return cy1-(cy1-cy0)*(v-lo)/(hi-lo);};
-  /* shaded zones */
-  fc([234,243,237]);doc.rect(cx0,cy0,cx1-cx0,Y(0)-cy0,'F');
-  fc([246,233,235]);doc.rect(cx0,Y(0),cx1-cx0,cy1-Y(0),'F');
-  /* grid + y labels */
+  fc([247,248,250]);doc.rect(cx0,cy0,cx1-cx0,cy1-cy0,'F');
   var step=Math.pow(10,Math.floor(Math.log(hi-lo)/Math.LN10));if((hi-lo)/step<4)step/=2;if((hi-lo)/step>8)step*=2;
-  F('normal',7,MUT);doc.setLineWidth(0.15);dc(LIN);
+  F('normal',6.8,MUT);doc.setLineWidth(0.15);dc(LIN);
   for(var v=Math.ceil(lo/step)*step;v<=hi;v+=step){var yy=Y(v);doc.line(cx0,yy,cx1,yy);T((v<0?'-':'')+(Math.abs(v)>=1000?num(Math.abs(v)/1000)+'k':num(Math.abs(v))),cx0-2,yy+1,{align:'right'});}
-  /* x labels (age) */
-  var xs=st.T<=20?2:5;for(var t=0;t<=st.T;t+=xs){T(String(st.age+t),X(t),cy1+4,{align:'center'});}
-  T('Age',cx1,cy1+8,{align:'right'});T('CHF',cx0-2,cy0-2,{align:'right'});
-  dc(INK);doc.setLineWidth(0.4);doc.line(cx0,Y(0),cx1,Y(0));
-  F('bold',7,GRN);T('Above the line: you gain with the Master',cx0+2,cy0+4);
-  F('bold',7,RED);T('Below the line: the Master is still paying back',cx0+2,cy1-2);
-  /* curves */
+  var xs=st.T<=20?5:5;for(var t=0;t<=st.T;t+=xs){T(String(st.age+t),X(t),cy1+4,{align:'center'});}
+  T('your age',(cx0+cx1)/2,cy1+8,{align:'center'});
+  dc([138,149,166]);doc.setLineWidth(0.35);doc.line(cx0,Y(0),cx1,Y(0));
+  F('bold',6.8,GOOD);T('you gain with the Master',X(1),Y(0)-1.6);
+  F('bold',6.8,COL.base);T('still paying back',X(1),Y(0)+3.4);
   ['high','low','base'].forEach(function(g){var s=sc.filter(function(z){return z.g===g;})[0];dc(COL[g]);doc.setLineWidth(g==='base'?0.9:0.6);
     var r=s.m.rows;for(var i=1;i<r.length;i++)doc.line(X(r[i-1].t),Y(r[i-1].D),X(r[i].t),Y(r[i].D));
     if(s.m.pay!==null){fc(COL[g]);doc.circle(X(s.m.pay),Y(0),1.2,'F');}
   });
-  y=cy1+12;
-  /* legend */
-  var lx=M;sc.forEach(function(s){fc(COL[s.g]);doc.rect(lx,y-2.5,4,2.5,'F');F('normal',8);var tt=SCN[s.g]+': '+(s.m.pay===null?'not back by '+(st.age+st.T):'back at age '+(+(st.age+s.m.pay).toFixed(1)));T(tt,lx+5.5,y);lx+=doc.getTextWidth(asc(tt))+11;});
-  y+=8;
-  /* key numbers */
-  h2('4. Key numbers (normal growth)');
-  var lost=m.rows.slice(1,st.S+1).reduce(function(s2,x){return s2+x.EB*x.df;},0);
-  var kp=[['Salary lost while studying','CHF '+num(lost)],['Fees (value today)','CHF '+num(m.PVF)],[m.q>1?'Extra Master salary needed to break even':'Safety margin on the Master salary',((m.q>1?'+':'-')+(Math.abs(m.q-1)*100).toFixed(1)+' %')+(m.q>1?'  (Master salaries must be '+((m.q-1)*100).toFixed(1)+' % higher)':'  (Master salaries could be '+((1-m.q)*100).toFixed(1)+' % lower)')],['Discounted payback',payTxt(m.pay)]];
-  kp.forEach(function(r){F('normal',9,MUT);T(r[0],M,y);F('bold',9.5);T(r[1],M+55,y);y+=5.5;});
-  y+=3;
-  /* footer notes */
-  dc(LIN);doc.setLineWidth(0.3);doc.line(M,y,PW-M,y);y+=4.5;
-  F('normal',7.5,MUT);
-  var notes='How it works: incremental NPV of half-year salary flows (Bachelor vs Master), discounted at (1 + r)^(k/2); fees paid at the start of each semester and converted to CHF of 2025 with the CPI. Data: FSO graduate survey TA3Z61-11 (median gross salaries, 1 and 5 years after graduation), FSO CPI, swissuniversities fees 2026/27, OECD real rate. Limits: group medians, not individual forecasts; not a causal effect of the degree; gross salaries, no taxes or living costs. For Bachelor graduates of Swiss universities (any nationality); with a foreign Bachelor, salary projections may be less representative. Fee eligibility depends on each university\'s rules (nationality, residence, school-leaving qualification): check the official website. Built by Nathaelle and Nika, HEC Lausanne 2026, with AI assistance (Claude).';
-  doc.text(doc.splitTextToSize(asc(notes),CW),M,y);
-  F('normal',7.5,MUT);T('Online tool: '+location.href.split('?')[0],M,290);
+  y+=hc+5;
+  /* 5. method and limits */
+  var notes='How it works: incremental NPV of half-year salary flows (Bachelor vs Master), discounted at (1 + r)^(k/2); fees paid at the start of each semester and converted to CHF in 2025 prices with the CPI. All amounts are CHF in 2025 prices. Data: FSO graduate survey TA3Z61-11 (median gross salaries, 1 and 5 years after graduation), FSO CPI, swissuniversities fees 2026/27, OECD real rate. Limits: group medians, not individual forecasts; not a causal effect of the degree; gross salaries, no taxes or living costs. For Bachelor graduates of Swiss universities (any nationality); with a foreign Bachelor, salary projections may be less representative. Fee eligibility depends on each university\'s rules (nationality, residence, school-leaving qualification): check the official website. Built by Nathaelle and Nika, HEC Lausanne 2026, with AI assistance (Claude).';
+  F('normal',7,MUT);var nl=doc.splitTextToSize(asc(notes),CW-12),hn=nl.length*3.1+12;
+  if(y+hn>PH-14){footer(1);doc.addPage();bg();y=16;}
+  card(M,y,CW,hn);kick('Method, data and limits',M+6,y+7);F('normal',7,MUT);doc.text(nl,M+6,y+11.5,{lineHeightFactor:1.25});
+  footer(doc.getNumberOfPages());
   return doc;
 }
 $('pdf').addEventListener('click',function(){
